@@ -26,6 +26,7 @@ from .hybrid import hybrid_predict
 from .registry import get_registry
 from .threat_intel import threat_intel
 from .anomaly import baseline_engine
+from .adapt import TenantAdapter, registry as adapt_registry
 
 app = FastAPI(title="Kairo ML", version=__version__)
 ML_TOKEN = os.getenv("KAIRO_ML_TOKEN", "").strip()
@@ -77,6 +78,18 @@ def root() -> dict:
 
 class PredictRequest(BaseModel):
     flows: list[dict[str, Any]] = Field(..., min_length=1, max_length=500)
+    tenant_id: str | None = None
+
+
+class AdaptCalibrateRequest(BaseModel):
+    tenant_id: str = Field(..., min_length=1)
+    samples: list[dict[str, Any]] = Field(..., min_length=1, max_length=2000)
+    labels: list[int] = Field(..., min_length=1, max_length=2000)
+
+
+class AdaptLoadRequest(BaseModel):
+    tenant_id: str = Field(..., min_length=1)
+    weights_json: str = Field(..., min_length=2)
 
 
 class PromoteRequest(BaseModel):
@@ -221,7 +234,7 @@ def predict_route(req: PredictRequest) -> dict:
 
     # Standard production inference
     try:
-        detections = hybrid_predict(req.flows)
+        detections = hybrid_predict(req.flows, tenant_id=req.tenant_id)
         prod = reg.get_production()
         p_ver = prod.get("version") if prod else "1.0.0"
         for d in detections:
@@ -258,3 +271,37 @@ def threat_intel_add_indicator(req: ThreatIndicatorRequest) -> dict:
     if not ok:
         raise HTTPException(400, "Invalid IP address or CIDR network string.")
     return {"ok": True, "indicator": req.indicator, "status": threat_intel.get_status()}
+
+
+@app.post("/v1/adapt/calibrate", dependencies=[Depends(require_ml_auth)])
+def adapt_calibrate(req: AdaptCalibrateRequest) -> dict:
+    """Fit or update a tenant-specific residual adapter from analyst triage feedback."""
+    if len(req.samples) != len(req.labels):
+        raise HTTPException(422, "samples and labels must have equal length.")
+    adapter = adapt_registry.get(req.tenant_id) or TenantAdapter()
+    try:
+        metrics = adapter.fit(req.samples, req.labels)
+    except ValueError as e:
+        raise HTTPException(422, str(e)) from e
+    adapt_registry.set(req.tenant_id, adapter)
+    return {
+        "ok": True,
+        "tenant_id": req.tenant_id,
+        "metrics": metrics,
+        "weights_json": adapter.to_json(),
+    }
+
+
+@app.post("/v1/adapt/load", dependencies=[Depends(require_ml_auth)])
+def adapt_load(req: AdaptLoadRequest) -> dict:
+    """Hydrate a persisted tenant adapter into the ML service's in-memory registry."""
+    try:
+        adapter = TenantAdapter.from_json(req.weights_json)
+    except Exception as e:
+        raise HTTPException(422, f"Invalid adapter JSON: {e}") from e
+    adapt_registry.set(req.tenant_id, adapter)
+    return {
+        "ok": True,
+        "tenant_id": req.tenant_id,
+        "version": adapter.version,
+    }

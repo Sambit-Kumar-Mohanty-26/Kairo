@@ -208,7 +208,7 @@ export class IngestQueueService extends EventEmitter {
   public async executeJob(job: IngestJob): Promise<{ accepted: number; attacks: number }> {
     const { flows, sensorId, organizationId, batchId } = job;
 
-    const verdicts = await classify(flows.map((f) => f.features));
+    const verdicts = await classify(flows.map((f) => f.features), organizationId);
 
     const detections = flows
       .map((f, i) => ({ f, v: verdicts[i] }))

@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{7-Configuration Hybrid Layer Ablation Study}
+\begin{tabular}{lccccc}
+\hline
+Configuration & Macro-F1 (\%) & Recall (\%) & FPR (\%) & ms/1k & Short-Circuit (\%) \\
+\hline
+Baseline A (ML Only) & 11.6 & 0.0 & 0.0 & 4.18 & 0.0 \\
+Baseline B (Rules Only) & 75.4 & 89.18 & 29.957 & 1.32 & 71.29 \\
+Baseline C (Anomaly Only) & 11.6 & 0.0 & 0.0 & 4.97 & 0.0 \\
+Hybrid A (Rules + ML) & 75.4 & 89.18 & 29.957 & 2.4 & 71.29 \\
+Hybrid B (Anomaly + ML) & 11.6 & 0.0 & 0.0 & 7.0 & 0.0 \\
+Hybrid C (Rules + Anomaly + ML) & 75.4 & 89.18 & 29.957 & 2.8 & 71.29 \\
+Complete Kairo (4-Layer) & 75.4 & 89.18 & 29.957 & 2.8 & 71.29 \\
+\hline
+\end{tabular}
+\end{table}

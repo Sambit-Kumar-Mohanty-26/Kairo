@@ -72,8 +72,16 @@ LABEL_MAP_2018 = {
     'Benign': 'Normal',
     'FTP-BruteForce': 'Brute Force',
     'SSH-Bruteforce': 'Brute Force',
+    'DoS attacks-GoldenEye': 'DoS',
+    'DoS attacks-Slowloris': 'DoS',
+    'DoS attacks-SlowHTTPTest': 'DoS',
+    'DoS attacks-Hulk': 'DoS',
     'DDoS attacks-LOIC-HTTP': 'DDoS',
     'DDOS attack-HOIC': 'DDoS',
+    'DDOS attack-LOIC-UDP': 'DDoS',
+    'Brute Force -Web': 'Web Attack',
+    'Brute Force -XSS': 'Web Attack',
+    'SQL Injection': 'Web Attack',
     'Bot': 'Botnet',
 }
 

@@ -4,14 +4,17 @@ Fetches sample byte ranges from the official CSE-CIC-IDS2018 parquet/CSV mirror 
 maps the 2018 features to Kairo's 30-feature vector, and runs Kairo's deployed model.
 """
 
+import argparse
 import io
 import json
 import urllib.request
+from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
 from sklearn.metrics import classification_report, accuracy_score, f1_score
 from kairo_ml.config import ARTIFACTS
+from kairo_ml.provenance import map_labels_with_audit, save_provenance
 
 # 2018 Column -> Kairo 30 Feature Name mapping
 MAP_2018_TO_KAIRO = {
@@ -98,38 +101,56 @@ def fetch_sample(offsets_mb=(0, 150, 400, 750, 1100, 1400), chunk_mb=1.5):
     return combined
 
 def main():
+    parser = argparse.ArgumentParser(description="Evaluate Kairo on CSE-CIC-IDS2018 with provenance audit.")
+    parser.add_argument("--data-dir", type=Path, default=None, help="Optional directory containing full CSE-CIC-IDS2018 CSVs.")
+    args, _ = parser.parse_known_args()
+
     print("=" * 70)
     print(" KAIRO ZERO-SHOT BENCHMARK ON NEW 3RD DATASET: CSE-CIC-IDS2018 (AWS)")
     print("=" * 70)
-    
-    # 1. Fetch raw data
-    raw = fetch_sample()
-    print(f"\nTotal raw flows acquired from CSE-CIC-IDS2018: {len(raw):,}")
-    
-    # 2. Filter & map labels
-    raw["clean_label"] = raw["label"].map(LABEL_MAP_2018)
-    valid = raw[raw["clean_label"].notna()].copy()
-    print("Label distribution in test slice:")
-    for lbl, count in valid["clean_label"].value_counts().items():
+
+    # 1. Fetch raw data (full dir if provided, else cached byte-offset sample)
+    if args.data_dir and args.data_dir.exists():
+        csv_files = sorted(args.data_dir.glob("*.csv"))
+        raw = pd.concat([pd.read_csv(p, low_memory=False) for p in csv_files], ignore_index=True)
+        sampling_note = f"full_directory:{len(csv_files)}_files"
+    else:
+        raw = fetch_sample()
+        sampling_note = "partial_byte_offset_sample_17k"
+
+    label_col = "label" if "label" in raw.columns else "Label"
+    print(f"\nTotal raw flows acquired from CSE-CIC-IDS2018 ({sampling_note}): {len(raw):,}")
+
+    # 2. Audit & map labels (tracks both closed-set and open-set exclusions)
+    valid, open_set_df, audit = map_labels_with_audit(raw, label_col=label_col, label_map=LABEL_MAP_2018)
+    audit["sampling_note"] = sampling_note
+    save_provenance(audit, ARTIFACTS / "provenance_cicids2018.json")
+
+    print("Closed-set label distribution:")
+    for lbl, count in audit["closed_set_distribution"].items():
         print(f"  - {lbl:<15}: {count:,}")
-        
+    if audit["excluded_or_open_set_labels"]:
+        print("Excluded / Open-Set labels (logged in provenance):")
+        for lbl, count in audit["excluded_or_open_set_labels"].items():
+            print(f"  - {lbl:<20}: {count:,}")
+
     # 3. Rename columns to Kairo 30 features
     renamed = valid.rename(columns=MAP_2018_TO_KAIRO)
-    
+
     # 4. Load deployed Kairo model
     art = joblib.load(ARTIFACTS / "model.joblib")
     features = art["features"]
     model = art["model"]
-    
+
     # Ensure all 30 features are present
     missing = [f for f in features if f not in renamed.columns]
     if missing:
         print(f"Error: Missing features: {missing}")
         return
-        
+
     X = renamed[features].to_numpy(dtype=np.float32)
     X = np.nan_to_num(X, nan=0.0, posinf=1e6, neginf=-1e6)
-    y_true = renamed["clean_label"].to_numpy()
+    y_true = renamed["y"].to_numpy()
     
     print("\nRunning Kairo inference...")
     y_pred_idx = model.predict(X)

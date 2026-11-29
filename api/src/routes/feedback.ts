@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
 import { authGuard, requireRole, route, HttpError } from "../middleware.js";
+import { callModel } from "../model.js";
 import { feedbackQueueService } from "../services/feedbackQueue.js";
 import { auditService } from "../services/auditService.js";
 
@@ -39,23 +40,35 @@ feedbackRouter.post(
     const fpCount = samples.filter((s) => s.label === "BENIGN").length;
     const tpCount = samples.filter((s) => s.label === "MALICIOUS").length;
 
-    // Call ML service if available, or compute adapter locally
     let weightsJson: string;
+    let metrics: Record<string, unknown> = {};
     try {
-      // In production, can forward to ML service POST /v1/adapt/calibrate or compute directly
-      const featureKeys = Object.keys(samples[0].features);
-      const mockWeights: Record<string, number> = {};
-      featureKeys.forEach((k) => {
-        mockWeights[k] = fpCount > tpCount ? -0.5 : 0.5;
+      const featureSamples = samples.map((s) =>
+        Array.isArray(s.features)
+          ? Object.fromEntries(s.features.map((v, idx) => [`f${idx}`, Number(v) || 0]))
+          : s.features,
+      );
+      const numericLabels = samples.map((s) => (s.label === "BENIGN" ? 0 : 1));
+
+      const response = await callModel<{
+        ok: boolean;
+        tenant_id: string;
+        metrics: Record<string, unknown>;
+        weights_json: string;
+      }>("/v1/adapt/calibrate", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          tenant_id: orgId,
+          samples: featureSamples,
+          labels: numericLabels,
+        }),
       });
 
-      weightsJson = JSON.stringify({
-        trainedOn: samples.length,
-        fpCount,
-        tpCount,
-        calibratedAt: new Date().toISOString(),
-      });
+      weightsJson = response.weights_json;
+      metrics = response.metrics;
     } catch (err) {
+      if (err instanceof HttpError) throw err;
       throw new HttpError(500, `Adapter calibration failed: ${(err as Error).message}`);
     }
 
@@ -88,6 +101,7 @@ feedbackRouter.post(
       samplesAdapted: samples.length,
       falsePositives: fpCount,
       trueAttacks: tpCount,
+      metrics,
     });
   })
 );

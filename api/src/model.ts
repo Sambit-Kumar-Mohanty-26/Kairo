@@ -54,11 +54,14 @@ export async function callModel<T>(path: string, init: RequestInit = {}): Promis
 }
 
 /** Classify flows. One verdict per flow, in order. */
-export async function classify(flows: Record<string, number>[]): Promise<Verdict[]> {
+export async function classify(
+  flows: Record<string, number>[],
+  tenantId?: string,
+): Promise<Verdict[]> {
   const { detections } = await callModel<{ detections: Verdict[] }>("/predict", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ flows }),
+    body: JSON.stringify(tenantId ? { flows, tenant_id: tenantId } : { flows }),
   });
   return detections;
 }
