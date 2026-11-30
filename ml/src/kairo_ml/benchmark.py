@@ -117,15 +117,19 @@ def run(per_class: int = 60_000, k: int = 30, seed: int = 42) -> dict:
     for c in present:
         print(f"  {c:<12} {int((df['y'] == c).sum()):>8,}")
 
+    # Split BEFORE feature selection to prevent any test-set leakage
+    df_tr, df_te, y_tr, y_te = train_test_split(
+        df[features_all], y_all.to_numpy(), test_size=0.2, stratify=y_all, random_state=seed
+    )
+
     t0 = time.time()
-    features, trace = select(df[features_all], y_all, k=k, seed=seed)
-    print(f"selection: {trace['started']} -> {len(features)} in {time.time() - t0:.0f}s")
+    features, trace = select(df_tr, pd.Series(y_tr, index=df_tr.index), k=k, seed=seed)
+    print(f"selection (train-only): {trace['started']} -> {len(features)} in {time.time() - t0:.0f}s")
     ARTIFACTS.mkdir(parents=True, exist_ok=True)
     (ARTIFACTS / "selection.json").write_text(json.dumps(trace, indent=2), encoding="utf-8")
 
-    X = df[features].to_numpy(dtype=np.float32)
-    y = y_all.to_numpy()
-    X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=seed)
+    X_tr = df_tr[features].to_numpy(dtype=np.float32)
+    X_te = df_te[features].to_numpy(dtype=np.float32)
 
     rows, fitted = [], {}
     for name, est in _members(seed).items():

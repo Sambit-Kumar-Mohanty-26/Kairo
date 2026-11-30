@@ -94,12 +94,21 @@ def test_end_to_end_tenant_adaptation_wiring_and_isolation():
     assert body["metrics"]["samples"] == 30
     weights_json = body["weights_json"]
 
-    # 3. After adaptation: bank-001 sees suppressed false positive (< WARNING_AT=70 risk, Normal)
+    # 3. After adaptation: bank-001 sees suppressed false positive (< 50 risk, Normal)
     post_bank = hybrid_predict([backup_flow], model_art=art, tenant_id="org-bank-001")[0]
     assert post_bank["evidence"]["tenant_adapted"] is True
-    assert post_bank["risk"] < 70
+    assert post_bank["risk"] < 50
     assert post_bank["evidence"]["suppressed_by_adapter"] is True
     assert post_bank["attack"] == "Normal"
+
+    # 3b. Missed attack promotion: base model says Normal (0.05), adapter promotes to Malicious
+    missed_attack_flow = {"duration": 0.2, "bytes_in": 1200.0, "dest_port": 80.0}
+    pre_missed = hybrid_predict([missed_attack_flow], model_art=art, tenant_id="org-other-999")[0]
+    assert pre_missed["attack"] == "Normal"
+    post_promoted = hybrid_predict([missed_attack_flow], model_art=art, tenant_id="org-bank-001")[0]
+    assert post_promoted["evidence"]["promoted_by_adapter"] is True
+    assert post_promoted["attack"] == "Malicious (Adapted)"
+    assert post_promoted["risk"] >= 50
 
     # 4. Tenant Isolation: another org without adapter still gets unadapted base verdict
     post_other = hybrid_predict([backup_flow], model_art=art, tenant_id="org-other-999")[0]

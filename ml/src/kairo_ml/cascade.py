@@ -24,6 +24,7 @@ import time
 import joblib
 import numpy as np
 from sklearn.base import BaseEstimator, ClassifierMixin
+from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import ExtraTreesClassifier, RandomForestClassifier, StackingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
@@ -120,9 +121,14 @@ class Cascade(BaseEstimator, ClassifierMixin):
         # accept the gappy original codes.
         self.attack_classes_ = np.array([c for c in self.classes_ if c != self.normal])
         remap = {c: i for i, c in enumerate(self.attack_classes_)}
-        self.namer_ = _namer(self.namer, self.seed).fit(
-            X[attack], np.array([remap[c] for c in y[attack]])
-        )
+        if len(self.attack_classes_) <= 1:
+            self.namer_ = DummyClassifier(strategy="constant", constant=0).fit(
+                X[attack], np.zeros(int(attack.sum()), dtype=int)
+            )
+        else:
+            self.namer_ = _namer(self.namer, self.seed).fit(
+                X[attack], np.array([remap[c] for c in y[attack]])
+            )
         return self
 
     def predict_proba(self, X):

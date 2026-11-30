@@ -67,7 +67,7 @@ def _cascade_predict_proba(art: dict[str, Any], x_matrix: np.ndarray) -> tuple[n
         out_prob = np.zeros((n_flows, n_classes), dtype=np.float64)
         for idx, cls_idx in enumerate(preds):
             if 0 <= cls_idx < n_classes:
-                out_prob[idx, cls_idx] = 0.0  # honest zero when model has no probability estimator
+                out_prob[idx, cls_idx] = 1.0  # preserve predicted class via argmax
         return out_prob, True
 
     return np.zeros((n_flows, n_classes), dtype=np.float64), False
@@ -198,19 +198,27 @@ def hybrid_predict_with_stats(
 
             risk = risk_of(attack, conf) if (ml_available or attack == "Anomaly") else 0
 
-            # Apply tenant-specific residual adapter calibration (Phase 2)
+            # Apply tenant-specific logit-space residual adapter calibration
             if tenant_id and ml_available and attack != "Anomaly":
                 adapter = adapt_registry.get(tenant_id)
                 if adapter is not None:
                     base_risk = risk
-                    risk = adapter.adjust_risk(base_risk, flows[orig_idx])
+                    normal_idx = int(art.get("_cascade_normal", 0))
+                    p_attack_base = float(1.0 - out_prob[pos, normal_idx])
+                    p_adapted = adapter.predict_proba(flows[orig_idx], base_prob=p_attack_base)
+                    risk = int(max(0, min(100, round(p_adapted * 100.0))))
                     evidence["tenant_adapted"] = True
                     evidence["base_risk"] = base_risk
                     evidence["adapter_version"] = adapter.version
-                    if attack != "Normal" and risk < 65 and (base_risk - risk) >= 20:
+                    if attack != "Normal" and p_adapted < 0.5:
                         evidence["suppressed_by_adapter"] = True
                         evidence["original_attack"] = attack
                         attack = "Normal"
+                        conf = round(1.0 - p_adapted, 4)
+                    elif attack == "Normal" and p_adapted >= 0.5:
+                        evidence["promoted_by_adapter"] = True
+                        attack = "Malicious (Adapted)"
+                        conf = round(p_adapted, 4)
 
             results[orig_idx] = {
                 "attack": attack,

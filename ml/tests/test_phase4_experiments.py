@@ -67,6 +67,10 @@ def test_ablation_and_few_shot_and_explainability_and_contamination():
     assert fs_rows[0]["target_label_pct"] == 0.0
     assert fs_rows[1]["target_label_pct"] == 10.0
 
+    # Shuffle before splitting so both train and test contain all 3 classes
+    perm = np.random.RandomState(99).permutation(len(X))
+    X, y = X[perm], y[perm]
+
     # 3. Baselines
     base_rows = run_baselines(X[:120], y[:120], X[120:], y[120:], normal_code=0, seed=42)
     assert len(base_rows) == 5
