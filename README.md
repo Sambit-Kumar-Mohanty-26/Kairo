@@ -2,7 +2,7 @@
 
   <h1>Kairo</h1>
   <p><strong>Network intelligence, explained.</strong></p>
-  <p>An explainable, privacy-preserving network intrusion detection platform built for modern security teams.</p>
+  <p>An explainable, payload-free, privacy-conscious network intrusion detection and prevention platform built for modern security teams.</p>
 
   <p>
     <a href="#-why-kairo">Why Kairo</a> •
@@ -32,14 +32,14 @@
 
 **Kairo** bridges the gap between fragile rule-based firewalls and opaque "black-box" cloud intrusion detectors.
 
-Traditional signature tools (Snort, Suricata) fail against zero-day exploits and encrypted traffic, while cloud security systems require you to ship private customer data off-premises and provide vague, unexplainable alerts.
+Traditional signature tools (Snort, Suricata) struggle against previously unseen behavioral attacks and encrypted traffic, while cloud security systems require you to ship private customer data off-premises and provide vague, unexplainable alerts.
 
 Kairo takes a fundamentally different approach:
-* **4-Layer Hybrid Defense Engine:** Integrates deterministic Behavioral Invariants (Layer 1), Unsupervised Anomaly Baselines (Layer 2), Two-Stage Foundation ML Cascade (Layer 3), and IP/CIDR Threat Reputation (Layer 4).
+* **4-Layer Hybrid Defense Engine:** Integrates deterministic Behavioral Invariants (Layer 1), Unsupervised Anomaly Baselines (Layer 2), Two-Stage Pretrained ML Cascade (Layer 3), and IP/CIDR Threat Reputation (Layer 4).
 * **Payload-Free Flow Intelligence:** Monitors network traffic without ever reading packet payloads, URLs, hostnames, or credentials.
 * **Explainable Detection:** Replaces arbitrary risk scores with statistical evidence. Every alert includes the top-5 weighted features that caused the detection and layer attribution.
 * **Multi-Domain Validation:** Evaluated across distinct enterprise and cloud environments (CICIDS2017 on-prem, UNSW-NB15 university, CSE-CIC-IDS2018 AWS Cloud), with exploratory prototyping on IoT and defense telemetry.
-* **Durable Edge Operations:** Sensors buffer telemetry locally in an SQLite Write-Ahead Log (WAL), surviving network cuts and server restarts with zero packet loss.
+* **Durable Edge Operations:** Sensors buffer telemetry locally in an SQLite Write-Ahead Log (WAL), surviving network cuts and server restarts with bounded-loss durable buffering within configured capacity.
 * **Resilient Distributed Ingestion:** Bounded asynchronous worker pool with edge backpressure shedding (HTTP 429), circuit breaking, and dead-letter queue (DLQ) isolation.
 * **Local Edge Aggregator:** Fronts 200+ edge sensors per LAN with sub-2ms 202 acks, Gzip stream compression (-82.1%), and a 500MB offline WAL queue.
 * **Interactive Dataset Inspector & Validation Lab:** In-dashboard laboratory to test, visualize feature drift, and benchmark unknown external datasets directly from the UI.
@@ -115,7 +115,7 @@ Incoming Flow (30 Statistical Features + Flow Metadata)
                    ├──▶ [Layer 1: Behavioral Invariants] ────▶ Priority 2: High Confidence Fast-Path
                    │    (Deterministic protocol & rate invariant rules)
                    │
-                   ├──▶ [Layer 3: Pre-Trained Foundation ML] ─▶ Priority 3: Two-Stage Explainable Cascade
+                   ├──▶ [Layer 3: Pre-Trained Supervised ML] ─▶ Priority 3: Two-Stage Explainable Cascade
                    │    (Gate 01 Binary Sieve + Gate 02 Multi-Attack Namer)
                    │
                    └──▶ [Layer 2: Unsupervised Baseline] ────▶ Priority 4: Anomaly Fallback (P > 0.85)

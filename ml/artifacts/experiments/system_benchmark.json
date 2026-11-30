@@ -1,0 +1,87 @@
+{
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "cpu_logical_cores": 18,
+    "python_version": "3.13.1",
+    "model_tag": "v1.0-cascade",
+    "feature_count": 30
+  },
+  "inference_benchmarks": {
+    "batch_50_no_short_circuit": {
+      "batch_size": 50,
+      "iterations": 30,
+      "p50_ms": 1.276,
+      "p95_ms": 1.429,
+      "p99_ms": 2.476,
+      "mean_ms": 1.325,
+      "throughput_flows_per_sec": 37730.2,
+      "last_stage_stats": {
+        "total": 50,
+        "resolved_l4": 0,
+        "resolved_l1": 0,
+        "evaluated_l3": 50,
+        "evaluated_l2": 50
+      }
+    },
+    "batch_50_40pct_short_circuit": {
+      "batch_size": 50,
+      "iterations": 30,
+      "p50_ms": 1.109,
+      "p95_ms": 1.267,
+      "p99_ms": 1.279,
+      "mean_ms": 1.124,
+      "throughput_flows_per_sec": 44471.1,
+      "last_stage_stats": {
+        "total": 50,
+        "resolved_l4": 10,
+        "resolved_l1": 10,
+        "evaluated_l3": 30,
+        "evaluated_l2": 30
+      }
+    },
+    "batch_1000_no_short_circuit": {
+      "batch_size": 1000,
+      "iterations": 10,
+      "p50_ms": 9.065,
+      "p95_ms": 10.12,
+      "p99_ms": 10.13,
+      "mean_ms": 9.202,
+      "throughput_flows_per_sec": 108675.6,
+      "last_stage_stats": {
+        "total": 1000,
+        "resolved_l4": 0,
+        "resolved_l1": 0,
+        "evaluated_l3": 1000,
+        "evaluated_l2": 1000
+      }
+    },
+    "batch_1000_40pct_short_circuit": {
+      "batch_size": 1000,
+      "iterations": 10,
+      "p50_ms": 7.171,
+      "p95_ms": 8.04,
+      "p99_ms": 8.046,
+      "mean_ms": 7.361,
+      "throughput_flows_per_sec": 135846.5,
+      "last_stage_stats": {
+        "total": 1000,
+        "resolved_l4": 200,
+        "resolved_l1": 200,
+        "evaluated_l3": 600,
+        "evaluated_l2": 600
+      }
+    }
+  },
+  "telemetry_compression": {
+    "flows": 100,
+    "raw_bytes": 113372,
+    "gzip_bytes": 28845,
+    "bandwidth_reduction_pct": 74.56
+  },
+  "durable_edge_queue": {
+    "batches_enqueued": 50,
+    "batches_recovered_after_restart": 50,
+    "recovery_pct": 100.0
+  }
+}
