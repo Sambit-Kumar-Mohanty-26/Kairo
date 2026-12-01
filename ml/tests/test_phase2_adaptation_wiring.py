@@ -83,11 +83,24 @@ def test_end_to_end_tenant_adaptation_wiring_and_isolation():
         {"duration": 0.2, "bytes_in": 1200.0, "dest_port": 80.0}
         for _ in range(15)
     ]
+    # 2a. Without a loaded base model, default allow_unanchored_fallback=False must fail closed (503)
+    with pytest.raises(HTTPException) as exc_fail_closed:
+        adapt_calibrate(
+            AdaptCalibrateRequest(
+                tenant_id="org-bank-001",
+                samples=fp_samples + tp_samples,
+                labels=[0] * 15 + [1] * 15,
+            )
+        )
+    assert exc_fail_closed.value.status_code == 503
+
+    # 2b. With explicit allow_unanchored_fallback=True (isolated test without model.joblib), calibration succeeds
     body = adapt_calibrate(
         AdaptCalibrateRequest(
             tenant_id="org-bank-001",
             samples=fp_samples + tp_samples,
             labels=[0] * 15 + [1] * 15,
+            allow_unanchored_fallback=True,
         )
     )
     assert body["ok"] is True

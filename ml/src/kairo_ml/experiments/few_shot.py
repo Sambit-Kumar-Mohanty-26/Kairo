@@ -1,9 +1,9 @@
 """Experiment 2: Cross-Domain Few-Shot Adaptation Curves (0% to 15%).
 
-Evaluates logit-space residual TenantAdapter recovery on a FIXED held-out
-target test partition across 5 random seeds, compared against target-only
-Logistic Regression, Random Forest, and XGBoost baselines trained on the
-exact same few-shot samples, with 95% confidence intervals.
+Evaluates logit-space residual TenantAdapter recovery on a CHRONOLOGICAL
+held-out future target block (last 30% after a 50-flow purge gap) across
+5 random seeds sampled from the preceding 70% adaptation pool, compared
+against target-only Logistic Regression, Random Forest, and XGBoost baselines.
 """
 
 from __future__ import annotations
@@ -34,8 +34,9 @@ def run_few_shot_curve(
     fractions: Sequence[float] = (0.0, 0.01, 0.05, 0.10, 0.15),
     seeds: Sequence[int] = (42, 43, 44, 45, 46),
     test_frac: float = 0.30,
+    purge_gap: int = 50,
 ) -> list[dict[str, Any]]:
-    """Measure binary attack F1, recall, FPR, and 95% CIs on a fixed 30% target test set."""
+    """Measure binary attack F1, recall, FPR, and 95% CIs on a future 30% target block."""
     features = art["features"]
     normal_idx = int(art.get("_cascade_normal", 0))
     n = len(flows)
@@ -48,12 +49,11 @@ def run_few_shot_curve(
     probs, _ = _cascade_predict_proba(art, x_matrix)
     p_attack_base = np.clip(1.0 - probs[:, normal_idx], 1e-4, 1.0 - 1e-4)
 
-    # Fixed independent target test split (deterministic 30% holdout)
-    split_rng = np.random.RandomState(42)
-    all_idx = split_rng.permutation(n)
-    n_test = max(1, int(n * test_frac))
-    test_idx = all_idx[:n_test]
-    pool_idx = all_idx[n_test:]
+    # Chronological contiguous block split with purge gap (past 70% pool -> future 30% test)
+    split_pt = int(n * (1.0 - test_frac))
+    test_start = min(n - 1, split_pt + purge_gap)
+    pool_idx = np.arange(0, split_pt)
+    test_idx = np.arange(test_start, n)
     y_test = y_binary[test_idx]
 
     summary = []

@@ -21,7 +21,7 @@
     <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
     <img src="https://img.shields.io/badge/XGBoost-Cascade-FF6600?style=flat-square" alt="XGBoost" />
     <img src="https://img.shields.io/badge/PostgreSQL-Neon-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-    <img src="https://img.shields.io/badge/Inference-19.4k%20flows%2Fsec-success?style=flat-square" alt="Throughput" />
+    <img src="https://img.shields.io/badge/Inference-37.7k%20flows%2Fsec-success?style=flat-square" alt="Throughput" />
   </p>
 
 </div>
@@ -281,16 +281,17 @@ All evaluation runs below use a single frozen two-stage cascade (`research-froze
 
 | Dataset | Environment & Split Protocol | Evaluated Flows | ML-Only (Zero-Shot / Test) | Complete 4-Layer Hybrid | 1% Target-Label Logit-Residual F1 | Verifiable Artifact File |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **CICIDS2017** | Chronological 30% held-out (50-row purge) | 26,748 balanced | **92.99% Macro-F1** (`0.267%` FPR) | **92.60% Macro-F1** (`0.783%` FPR) | N/A (source domain) | [`springer_results.json`](ml/artifacts/experiments/springer_results.json) |
-| **UNSW-NB15** | Stratified across all 10 families | 21,185 flows | `4.78%` Binary F1 | `5.23%` Binary F1 | **98.55% ± 0.29%** *(5 seeds)* | [`springer_results.json`](ml/artifacts/experiments/springer_results.json) |
-| **CSE-CIC-IDS2018** | AWS Cloud 17k evaluation slice | 17,095 flows | `11.60%` Macro-F1 (`0.0%` Bin F1) | `11.01%` Macro-F1 | **98.92% ± 0.22%** *(5 seeds)* | [`springer_results.json`](ml/artifacts/experiments/springer_results.json) |
+| **CICIDS2017 (Balanced)** | Chronological 30% held-out (50-row purge) | 26,748 flows | **92.99% Macro-F1** (`0.267%` FPR) | **92.60% Macro-F1** (`0.783%` FPR) | N/A (source domain) | [`springer_results.json`](ml/artifacts/experiments/springer_results.json) |
+| **CICIDS2017 (Uncapped)** | Full chronological 30% tail (natural prevalence) | 847,953 flows | **87.24% Macro-F1** (`0.167%` FPR) | **80.12% Macro-F1** (`0.600%` FPR) | N/A (source domain) | [`springer_results.json`](ml/artifacts/experiments/springer_results.json) |
+| **UNSW-NB15** | Chronological block (70% pool -> 30% future) | 21,185 flows | `5.20%` Binary F1 | `5.23%` Binary F1 | **97.88% ± 0.45%** *(5 seeds)* | [`springer_results.json`](ml/artifacts/experiments/springer_results.json) |
+| **CSE-CIC-IDS2018** | Chronological block (70% pool -> 30% future) | 17,095 flows | `11.60%` Macro-F1 (`0.0%` Bin F1) | `11.01%` Macro-F1 | **72.05% ± 9.90%** *(84.42% at 10–15%)* | [`springer_results.json`](ml/artifacts/experiments/springer_results.json) |
 
 > **Note on Exploratory Datasets (ToN-IoT & NSL-KDD):**  
 > ToN-IoT and NSL-KDD (`KDDTest+`) were prototyped via standalone evaluation scripts (`ml/src/kairo_ml/eval_ton_iot.py` and `eval_nsl_kdd.py`) mapping disparate external schemas to Kairo's taxonomy. They serve as exploratory proof-of-concept scripts and are not part of Kairo's native 30-feature production artifact suite.
 
 #### Key Empirical Findings (Verified & Honest Trade-Offs):
-1. **In-Domain Hybrid vs. ML-Only:** On chronological CICIDS2017, `ML Only` (`92.99%` Macro-F1, `0.267%` FPR) slightly outperforms `Complete 4-Layer` (`92.60%` Macro-F1, `0.783%` FPR) because static rules add minor false positives in-domain while short-circuiting `4.58%` of flows.
-2. **Cross-Domain Covariate Shift & 1% Logit-Residual Recovery:** Zero-shot supervised ML collapses on shifted domains (`0.0%` Binary F1 on CSE-CIC-IDS2018, `4.78%` on UNSW-NB15). Fitting Kairo's AES-256-GCM logit-space residual adapter on just **1% target labels** (fixed 30% held-out target test set, 5 seeds) recovers Binary Attack F1 to **98.92% ± 0.22%** (CSE-CIC-IDS2018) and **98.55% ± 0.29%** (UNSW-NB15), comparable to target-only linear/tree models while keeping base cascade weights frozen.
+1. **In-Domain Hybrid vs. ML-Only (Balanced & Uncapped):** On chronological CICIDS2017, `ML Only` outperforms `Complete 4-Layer` on both balanced (`92.99%` vs. `92.60%` Macro-F1; `0.267%` vs. `0.783%` FPR) and uncapped natural-prevalence (`847,953` flows: `87.24%` vs. `80.12%` Macro-F1; `0.167%` vs. `0.600%` FPR) splits because static rules add minor false positives in-domain.
+2. **Cross-Domain Covariate Shift & Chronological Few-Shot Recovery:** Zero-shot supervised ML collapses on shifted domains (`0.0%` Binary F1 on CSE-CIC-IDS2018, `5.20%` on UNSW-NB15). Under a strict **chronological future-block split** (past 70% pool, 50-flow purge gap, future 30% test, 5 seeds), Kairo's logit-space residual adapter recovers Binary Attack F1 to **72.05% ± 9.90%** at 1% and **84.42%** at 10–15% on CSE-CIC-IDS2018 (outperforming target-only RF/XGB at `63.70%`), and **97.88% ± 0.45%** (1%) to **99.27% ± 0.06%** (15%) on UNSW-NB15 while keeping base cascade weights frozen.
 3. **Interactive Validation Lab:**
    The operator console includes a built-in **Dataset Inspector (`/dashboard/inspector`)** enabling security teams to drag-and-drop external network PCAPs/CSVs, visualize Kolmogorov-Smirnov feature drift, and benchmark detection performance.
 

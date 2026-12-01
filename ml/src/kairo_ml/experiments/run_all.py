@@ -139,11 +139,11 @@ def _load_unsw_sample(features: list[str], max_rows: int = 30_000, seed: int = 4
     df_d["raw_code"] = df_l.iloc[:, 0].values
     df_d = df_d.rename(columns=UNSW_RENAME)
 
-    # Stratified sample across all raw UNSW families
+    # Stratified sample across all raw UNSW families, then restore original chronological capture order
     rng_sample = df_d.groupby("raw_code", group_keys=False).apply(
         lambda g: g.sample(min(len(g), max(500, max_rows // 10)), random_state=seed),
         include_groups=True,
-    ).reset_index(drop=True)
+    ).sort_index().reset_index(drop=True)
 
     for c in features:
         if c not in rng_sample.columns:

@@ -85,6 +85,7 @@ class AdaptCalibrateRequest(BaseModel):
     tenant_id: str = Field(..., min_length=1)
     samples: list[dict[str, Any]] = Field(..., min_length=1, max_length=2000)
     labels: list[int] = Field(..., min_length=1, max_length=2000)
+    allow_unanchored_fallback: bool = False
 
 
 class AdaptLoadRequest(BaseModel):
@@ -294,8 +295,16 @@ def adapt_calibrate(req: AdaptCalibrateRequest) -> dict:
         probs, ml_ok = _cascade_predict_proba(art, x_sub)
         if ml_ok:
             base_probs = np.clip(1.0 - probs[:, normal_idx], 1e-4, 1.0 - 1e-4).tolist()
-    except Exception:
+    except Exception as e:
+        if not req.allow_unanchored_fallback:
+            raise HTTPException(
+                503,
+                f"Base model required for logit-residual calibration: {e}",
+            ) from e
         base_probs = None
+
+    if base_probs is None and not req.allow_unanchored_fallback:
+        raise HTTPException(503, "Base model unavailable for logit-residual calibration.")
 
     try:
         metrics = adapter.fit(req.samples, req.labels, base_probs=base_probs)
