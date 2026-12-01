@@ -152,7 +152,7 @@ def _load_unsw_sample(features: list[str], max_rows: int = 30_000, seed: int = 4
 
     y_bin = (rng_sample["raw_code"].to_numpy() != 0).astype(int)
     y_str = np.array([UNSW_LABELS.get(int(code)) or "UnseenAttack" for code in rng_sample["raw_code"]])
-    flows = rng_sample[features].to_dict(orient="records")
+    flows = rng_sample.drop(columns=["raw_code"]).to_dict(orient="records")
     prov = {
         "dataset": "UNSW-NB15",
         "total_raw_rows": int(len(df_d)),
@@ -198,7 +198,7 @@ def main() -> dict:
     X_te = test_2017[features].to_numpy(dtype=np.float32)
     y_te_str = test_2017["y"].to_numpy()
     y_te_idx = np.array([cls_to_idx[y] for y in y_te_str])
-    flows_2017 = test_2017[features].to_dict(orient="records")
+    flows_2017 = test_2017.drop(columns=["y"]).to_dict(orient="records")
 
     # Fit passive Layer 2 Anomaly baseline on train benign + Isotonic calibration on validation slice
     benign_tr = X_tr[y_tr_str == "Normal"]
@@ -216,7 +216,7 @@ def main() -> dict:
     print("3b/6 Running Uncapped Natural-Prevalence Evaluation (CICIDS2017 full chronological 30% tail)...")
     from ..threat_intel import ThreatIntelEngine
     intel_clean = ThreatIntelEngine(auto_load_cache=False)
-    flows_uncapped = test_uncapped_2017[features].to_dict(orient="records")
+    flows_uncapped = test_uncapped_2017.drop(columns=["y"]).to_dict(orient="records")
     y_uncapped_str = test_uncapped_2017["y"].to_numpy()
     ablation_2017_uncapped = [
         _eval_config(flows_uncapped, y_uncapped_str, art, anom, intel_clean, CONFIGS[0]),  # ML Only
@@ -241,11 +241,11 @@ def main() -> dict:
         for c in features:
             if c not in renamed.columns:
                 renamed[c] = 0.0
-        flows_2018 = renamed[features].to_dict(orient="records")
+        flows_2018 = renamed.drop(columns=[lbl_col, "y", "raw_label"]).to_dict(orient="records")
         y_2018 = renamed["y"].to_numpy()
         y_2018_bin = (y_2018 != "Normal").astype(int)
         ablation_2018 = run_ablation(flows_2018, y_2018, art, anom)
-        few_shot_2018 = run_few_shot_curve(flows_2018, y_2018_bin, art)
+        few_shot_2018 = run_few_shot_curve(flows_2018, y_2018_bin, art, split_families=valid_aws[lbl_col])
 
     # Cross-Domain 2: UNSW-NB15
     ablation_unsw, few_shot_unsw, prov_unsw = [], [], {}
@@ -294,4 +294,19 @@ def main() -> dict:
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    from datetime import datetime, timezone
+
+    parser = argparse.ArgumentParser(description="Run the versioned research evaluation")
+    parser.add_argument("--version-dir", type=Path, help="New directory for frozen weights and manifests")
+    parser.add_argument("--legacy-tables", action="store_true", help="Regenerate the historical aggregate-only tables")
+    args = parser.parse_args()
+    if args.legacy_tables:
+        main()
+    else:
+        from .persist_research import train
+        from .frozen_audit import main as evaluate
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+        version = args.version_dir or ARTIFACTS / "experiments" / f"research-{stamp}"
+        train(version)
+        evaluate(version)

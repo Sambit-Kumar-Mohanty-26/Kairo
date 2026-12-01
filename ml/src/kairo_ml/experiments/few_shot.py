@@ -1,10 +1,4 @@
-"""Experiment 2: Cross-Domain Few-Shot Adaptation Curves (0% to 15%).
-
-Evaluates logit-space residual TenantAdapter recovery on a CHRONOLOGICAL
-held-out future target block (last 30% after a 50-flow purge gap) across
-5 random seeds sampled from the preceding 70% adaptation pool, compared
-against target-only Logistic Regression, Random Forest, and XGBoost baselines.
-"""
+"""Historical few-shot comparison using fixed row blocks and optional family stratification."""
 
 from __future__ import annotations
 
@@ -27,6 +21,20 @@ def _ci95(vals: list[float]) -> float:
     return 1.96 * float(np.std(vals, ddof=1)) / math.sqrt(len(vals))
 
 
+def family_block_split(families, test_frac=0.30, purge_gap=50):
+    """Diagnostic split for an ordered, class-clustered CSV without timestamps."""
+    families = np.asarray(families)
+    pool, test = [], []
+    for family in np.unique(families):
+        ids = np.flatnonzero(families == family)
+        cut = int(len(ids) * (1 - test_frac))
+        if cut == 0 or cut + purge_gap >= len(ids):
+            raise ValueError(f"Insufficient rows for a purged block of {family}")
+        pool.extend(ids[:cut])
+        test.extend(ids[cut + purge_gap:])
+    return np.sort(pool), np.sort(test)
+
+
 def run_few_shot_curve(
     flows: list[Mapping[str, Any]],
     y_binary: np.ndarray,
@@ -35,8 +43,9 @@ def run_few_shot_curve(
     seeds: Sequence[int] = (42, 43, 44, 45, 46),
     test_frac: float = 0.30,
     purge_gap: int = 50,
+    split_families: Sequence[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Measure binary attack F1, recall, FPR, and 95% CIs on a future 30% target block."""
+    """Measure adaptation on fixed row blocks, optionally grouped by raw family."""
     features = art["features"]
     normal_idx = int(art.get("_cascade_normal", 0))
     n = len(flows)
@@ -46,6 +55,7 @@ def run_few_shot_curve(
         dtype=np.float32,
     )
     x_matrix = np.nan_to_num(x_matrix, nan=0.0, posinf=1e6, neginf=-1e6)
+    flows = [dict(zip(features, row.tolist())) for row in x_matrix]
     probs, _ = _cascade_predict_proba(art, x_matrix)
     p_attack_base = np.clip(1.0 - probs[:, normal_idx], 1e-4, 1.0 - 1e-4)
 
@@ -54,7 +64,13 @@ def run_few_shot_curve(
     test_start = min(n - 1, split_pt + purge_gap)
     pool_idx = np.arange(0, split_pt)
     test_idx = np.arange(test_start, n)
+    if split_families is not None:
+        if len(split_families) != n:
+            raise ValueError("Split labels must identify every input row")
+        pool_idx, test_idx = family_block_split(split_families, test_frac, purge_gap)
     y_test = y_binary[test_idx]
+    if set(np.unique(y_test)) != {0, 1}:
+        raise ValueError("Detection evaluation requires benign and attack test rows")
 
     summary = []
     for frac in fractions:
@@ -101,17 +117,8 @@ def run_few_shot_curve(
                     xgb_f1s.append(float(f1_score(y_test, xgb_clf.predict(X_te), zero_division=0)))
                 else:
                     eval_pred = (p_attack_base[test_idx] >= 0.5).astype(int)
-                    z_f1 = float(f1_score(y_test, eval_pred, zero_division=0))
-                    lr_f1s.append(z_f1)
-                    rf_f1s.append(z_f1)
-                    xgb_f1s.append(z_f1)
             else:
                 eval_pred = (p_attack_base[test_idx] >= 0.5).astype(int)
-                z_f1 = float(f1_score(y_test, eval_pred, zero_division=0))
-                lr_f1s.append(z_f1)
-                rf_f1s.append(z_f1)
-                xgb_f1s.append(z_f1)
-
             f1s.append(float(f1_score(y_test, eval_pred, zero_division=0)))
             att = y_test == 1
             recs.append(float((att & (eval_pred == 1)).sum() / max(att.sum(), 1)))
@@ -126,12 +133,12 @@ def run_few_shot_curve(
             "recall_std": round(float(np.std(recs)) * 100, 2),
             "fpr_mean": round(float(np.mean(fprs)) * 100, 3),
             "fpr_std": round(float(np.std(fprs)) * 100, 3),
-            "target_only_lr_f1_mean": round(float(np.mean(lr_f1s)) * 100, 2),
-            "target_only_lr_f1_ci95": round(_ci95(lr_f1s) * 100, 2),
-            "target_only_rf_f1_mean": round(float(np.mean(rf_f1s)) * 100, 2),
-            "target_only_rf_f1_ci95": round(_ci95(rf_f1s) * 100, 2),
-            "target_only_xgb_f1_mean": round(float(np.mean(xgb_f1s)) * 100, 2),
-            "target_only_xgb_f1_ci95": round(_ci95(xgb_f1s) * 100, 2),
+            "target_only_lr_f1_mean": round(float(np.mean(lr_f1s)) * 100, 2) if lr_f1s else None,
+            "target_only_lr_f1_ci95": round(_ci95(lr_f1s) * 100, 2) if len(lr_f1s) > 1 else None,
+            "target_only_rf_f1_mean": round(float(np.mean(rf_f1s)) * 100, 2) if rf_f1s else None,
+            "target_only_rf_f1_ci95": round(_ci95(rf_f1s) * 100, 2) if len(rf_f1s) > 1 else None,
+            "target_only_xgb_f1_mean": round(float(np.mean(xgb_f1s)) * 100, 2) if xgb_f1s else None,
+            "target_only_xgb_f1_ci95": round(_ci95(xgb_f1s) * 100, 2) if len(xgb_f1s) > 1 else None,
         })
 
     return summary

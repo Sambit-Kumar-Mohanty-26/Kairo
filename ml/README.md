@@ -112,16 +112,9 @@ output. Its tree counts are compacted to fit Render Free memory; this changes
 only the internal model footprint, not the service contract or dashboard
 features.
 
-For the current compact checked-out `artifacts/model.joblib`, the SHA-256 checksum is:
+For the registered compact release, use the SHA-256 in the active version of [registry.json](artifacts/registry.json). The [release checksum](artifacts/model.sha256) mirrors that record. Commit 5493f6a restored a different digest with benchmark results; that historical benchmark digest is recorded in [benchmark-model.sha256](artifacts/benchmark-model.sha256). Versioned research refits carry independent hashes in their fit manifests. An arbitrary local or remote file still requires verification against the intended release.
 
-```text
-C4DFE073EA6F923C520B666371495BD03D263F66779D2C7D71FC6B7C488EE9B9
-```
-
-In Render, set the same randomly generated `KAIRO_ML_TOKEN` on both the
-`kairo-api` and `kairo-ml` services. Set `ML_URL` on `kairo-api` to the ML
-service URL, and set `KAIRO_MODEL_URL` plus the checksum above on `kairo-ml`.
-rather than shipping a service that 503s. Any plain URL works — a Hugging Face
+In Render, set the same randomly generated `KAIRO_ML_TOKEN` on both services and configure the model URL and registered release checksum together. Any plain URL works — a Hugging Face
 model repo, an S3 object, a release asset — and `KAIRO_MODEL_TOKEN` is sent as
 a bearer token when set, so the repo does not have to be public.
 

@@ -1,0 +1,1217 @@
+{
+  "data_sha256": {
+    "data/cse_cicids2018_test_17k.csv": "729d611ec046fed8ca7dedc5a91fa5e225e1265f7dc00a03f7265e24010a9b18",
+    "data/unsw/Data.csv": "60d55f4f8f1e72bdfa2e0c1c74c03ac301bd880af321fdad1ba453950a7aa16a",
+    "data/unsw/Label.csv": "5b2fcf31dc2d03ac6a07f8791858e55d86306f05442c3a4528bcc67301956a56",
+    "data/raw/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv": "6ff1580f5f81c0ae28a26f7631721018577f5f7c5e0feac28b795fcfe7b411ee",
+    "data/raw/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": "ca1824c51bfbb7b3c72290a11be04366ba8815878c6a1cc5c44cb1cee269e99b",
+    "data/raw/Friday-WorkingHours-Morning.pcap_ISCX.csv": "53a41c24d570ea83b7ac55b2e94df94e7a8216aeb80a2af0246b6bc8bb543000",
+    "data/raw/Monday-WorkingHours.pcap_ISCX.csv": "852c4beb34eda186f32561fa79df7a0747e92e1a6535b01270820dd9ffe17f34",
+    "data/raw/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": "6bcda3857c2504676034e3ea57762d38393cc734cb377a726bd5cb153961b1b5",
+    "data/raw/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": "d67066211fb1689c78406f1506f4c44704ecb92088353d5c96d96d6474eb819d",
+    "data/raw/Tuesday-WorkingHours.pcap_ISCX.csv": "52b8692ae8c7d2ed04671fe2b98335693c0a92c7ab157d8c8b534d6523080851",
+    "data/raw/Wednesday-workingHours.pcap_ISCX.csv": "893c27dc968bf7a8adef1689f90be55ca4a4dc3088fb63d6ff247ac56856df2a"
+  },
+  "source_fit_manifest": "fit.json",
+  "fit_manifest_sha256": "77de2e16db93f26aaf9973ac741f54a6a737bcf7589aaf539688a826927b2b57",
+  "model_sha256": "099bf15fa52ba180c6f9dd05e8e9f0561079c37df0e645758c81b6a5cb96d2a5",
+  "model_features": [
+    "Average Packet Size",
+    "Packet Length Variance",
+    "Init_Win_bytes_backward",
+    "Destination Port",
+    "Init_Win_bytes_forward",
+    "Fwd Packet Length Max",
+    "Bwd Packet Length Max",
+    "Avg Fwd Segment Size",
+    "Flow IAT Max",
+    "Flow Duration",
+    "Bwd Packets/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Fwd IAT Mean",
+    "min_seg_size_forward",
+    "Bwd IAT Max",
+    "Bwd IAT Total",
+    "Fwd IAT Min",
+    "Bwd IAT Mean",
+    "Bwd Packet Length Min",
+    "Bwd IAT Min",
+    "Min Packet Length",
+    "Fwd Packet Length Min",
+    "Idle Min",
+    "Active Min",
+    "Active Mean",
+    "PSH Flag Count",
+    "Down/Up Ratio",
+    "ACK Flag Count",
+    "Fwd PSH Flags"
+  ],
+  "calibration": "Source-only anomaly calibration per fit.json. Target fits listed separately per adapter.",
+  "model_identity": "versioned CICIDS2017-only research refit",
+  "metric_definitions": "Percent. Attack = any non-benign family. ML uses multiclass argmax. F1=2TP/(2TP+FP+FN), recall=TP/(TP+FN), FPR=FP/(FP+TN); null for zero denominator. Added TP/FP counts only ML-benign rows flipped by the first matching frozen rule.",
+  "rule_fields": [
+    "Destination Port",
+    "Flow Duration",
+    "Flow Packets/s",
+    "Fwd Packets/s",
+    "Bwd Packets/s",
+    "Bwd Packet Length Max",
+    "Fwd Packet Length Max",
+    "Init_Win_bytes_forward",
+    "Init_Win_bytes_backward"
+  ],
+  "rules_sha256": "9ac198e750dee5794f14a122344da52f7db07c7ffbea411447428f144b27ac5b",
+  "controls_coverage": "no features",
+  "id_encoding": "zero-based original CSV data row positions, sorted, little-endian signed int64",
+  "limitations": "IPs unavailable; threat-intel stage cannot resolve records. Hybrid includes first-hit rules, cascade and source-calibrated anomaly fallback. Rules previously tuned with CIC2017/2018 exposure.",
+  "cic2018": {
+    "file": "data/cse_cicids2018_test_17k.csv",
+    "split": "Within each raw family in file order, first floor(70%) pool, discard next 50, remainder test; exclude pool rows exactly matching test measurement vectors. Diagnostic only; timestamps and session IDs unavailable.",
+    "old_split": "first floor(70%) across file, skip 50, remaining rows; invalid detection evidence",
+    "old_pool": {
+      "records": 11966,
+      "benign": 5164,
+      "attack": 6802,
+      "families": {
+        "Benign": 5164,
+        "FTP-BruteForce": 3213,
+        "DDoS attacks-LOIC-HTTP": 2553,
+        "DDOS attack-HOIC": 1036
+      },
+      "row_ids_sha256": "a14c08d6cdafec0d72f162da16c71a51f1d2fd45bf40d70aa07a692e36d01511"
+    },
+    "old_test": {
+      "records": 5079,
+      "benign": 0,
+      "attack": 5079,
+      "families": {
+        "Bot": 2703,
+        "DDOS attack-HOIC": 2376
+      },
+      "row_ids_sha256": "67b5b8f65b4b078b886845c5ce22a01cae69d918a3cb6882c06c38958ced135c"
+    },
+    "old_controls": {
+      "always_attack": {
+        "tp": 5079,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "f1": 100.0,
+        "recall": 100.0,
+        "fpr": null
+      },
+      "always_benign": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5079,
+        "tn": 0,
+        "f1": 0.0,
+        "recall": 0.0,
+        "fpr": null
+      }
+    },
+    "pool": {
+      "records": 8785,
+      "benign": 3594,
+      "attack": 5191,
+      "families": {
+        "Benign": 3594,
+        "DDOS attack-HOIC": 2155,
+        "DDoS attacks-LOIC-HTTP": 1787,
+        "Bot": 1230,
+        "FTP-BruteForce": 19
+      },
+      "row_ids_sha256": "098853a5ff804bc7a783a66520190639ddd1421d2fb52a50d6f0a5c257c5a83a"
+    },
+    "after": {
+      "hybrid": {
+        "tp": 0,
+        "fp": 98,
+        "fn": 3380,
+        "tn": 1402,
+        "f1": 0.0,
+        "recall": 0.0,
+        "fpr": 6.533333
+      },
+      "test": {
+        "records": 4880,
+        "benign": 1500,
+        "attack": 3380,
+        "families": {
+          "Benign": 1500,
+          "DDOS attack-HOIC": 989,
+          "FTP-BruteForce": 914,
+          "Bot": 761,
+          "DDoS attacks-LOIC-HTTP": 716
+        },
+        "row_ids_sha256": "d1b712098865f05f9595206f16d382f68d7cf8befa7e5ffa435ba77dde22913b"
+      },
+      "ml_missing": [],
+      "rule_missing": [],
+      "ml": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3380,
+        "tn": 1500,
+        "f1": 0.0,
+        "recall": 0.0,
+        "fpr": 0.0
+      },
+      "rules_plus_ml": {
+        "tp": 0,
+        "fp": 98,
+        "fn": 3380,
+        "tn": 1402,
+        "f1": 0.0,
+        "recall": 0.0,
+        "fpr": 6.533333
+      },
+      "always_attack": {
+        "tp": 3380,
+        "fp": 1500,
+        "fn": 0,
+        "tn": 0,
+        "f1": 81.840194,
+        "recall": 100.0,
+        "fpr": 100.0
+      },
+      "always_benign": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3380,
+        "tn": 1500,
+        "f1": 0.0,
+        "recall": 0.0,
+        "fpr": 0.0
+      },
+      "rule_added": {
+        "INVARIANT_VOLUMETRIC_FLOOD": {
+          "tp": 0,
+          "fp": 0
+        },
+        "INVARIANT_PORT_SWEEP_UNACKED": {
+          "tp": 0,
+          "fp": 98
+        },
+        "INVARIANT_AUTH_PORT_BURST": {
+          "tp": 0,
+          "fp": 0
+        },
+        "INVARIANT_DOS_UNREPLIED_BURST": {
+          "tp": 0,
+          "fp": 0
+        }
+      }
+    },
+    "before": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 3380,
+      "tn": 1500,
+      "f1": 0.0,
+      "recall": 0.0,
+      "fpr": 0.0
+    },
+    "alias_definitions": "UNB IDS-2018 Table 3 and Abluva CSE-CIC-IDS2018-V2 CSV headers. The mirror scales values. Physical-unit conversion parameters unavailable.",
+    "aliases": {
+      "Pkt_Size_Avg": {
+        "canonical": "Average Packet Size",
+        "minimum": 0.0,
+        "maximum": 0.41507065
+      },
+      "Fwd_Seg_Size_Avg": {
+        "canonical": "Avg Fwd Segment Size",
+        "minimum": 0.0,
+        "maximum": 0.04220381
+      },
+      "Flow_IAT_Max": {
+        "canonical": "Flow IAT Max",
+        "minimum": 0.13995378,
+        "maximum": 0.14005348
+      },
+      "Bwd_IAT_Max": {
+        "canonical": "Bwd IAT Max",
+        "minimum": 0.0,
+        "maximum": 0.85276306
+      },
+      "ACK_Flag_Cnt": {
+        "canonical": "ACK Flag Count",
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "PSH_Flag_Cnt": {
+        "canonical": "PSH Flag Count",
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "Fwd_PSH_Flags": {
+        "canonical": "Fwd PSH Flags",
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "Down/Up_Ratio": {
+        "canonical": "Down/Up Ratio",
+        "minimum": 0.0,
+        "maximum": 0.7625
+      }
+    },
+    "legacy_model_missing": [
+      "ACK Flag Count",
+      "Average Packet Size",
+      "Avg Fwd Segment Size",
+      "Bwd IAT Max",
+      "Down/Up Ratio",
+      "Flow IAT Max",
+      "Fwd PSH Flags",
+      "PSH Flag Count"
+    ],
+    "research_features": [
+      "Average Packet Size",
+      "Packet Length Variance",
+      "Init_Win_bytes_backward",
+      "Destination Port",
+      "Init_Win_bytes_forward",
+      "Fwd Packet Length Max",
+      "Bwd Packet Length Max",
+      "Avg Fwd Segment Size",
+      "Flow IAT Max",
+      "Flow Duration",
+      "Bwd Packets/s",
+      "Flow Packets/s",
+      "Flow IAT Mean",
+      "Fwd IAT Mean",
+      "min_seg_size_forward",
+      "Bwd IAT Max",
+      "Bwd IAT Total",
+      "Fwd IAT Min",
+      "Bwd IAT Mean",
+      "Bwd Packet Length Min",
+      "Bwd IAT Min",
+      "Min Packet Length",
+      "Fwd Packet Length Min",
+      "Idle Min",
+      "Active Min",
+      "Active Mean",
+      "PSH Flag Count",
+      "Down/Up Ratio",
+      "ACK Flag Count",
+      "Fwd PSH Flags"
+    ],
+    "research_before_missing": [
+      "ACK Flag Count",
+      "Average Packet Size",
+      "Avg Fwd Segment Size",
+      "Bwd IAT Max",
+      "Down/Up Ratio",
+      "Flow IAT Max",
+      "Fwd PSH Flags",
+      "PSH Flag Count"
+    ],
+    "research_after_missing": [],
+    "unit_limit": "Alias-only diagnostic on scaled values. Rule thresholds expect physical units.",
+    "few_shot_legacy": {
+      "manifest": "2018-legacy/runs.json",
+      "sha256": "8cefa22d15036fdef88600941f24395fefbbb7f695c2457e5d223115d81ae3b5",
+      "mean_adapter_f1": {
+        "1": 85.48693779999999,
+        "5": 85.01108359999999,
+        "10": 85.09449980000002,
+        "15": 88.07438200000001
+      }
+    },
+    "few_shot_corrected": {
+      "manifest": "2018-corrected/runs.json",
+      "sha256": "f4342a72edeaf78781dcee0097b47d609c4125989b6b8e32a8963f9293de5722",
+      "mean_adapter_f1": {
+        "1": 86.813954,
+        "5": 85.719656,
+        "10": 86.1737818,
+        "15": 88.4904832
+      }
+    },
+    "alias_comparison": {
+      "whole_csv": {
+        "population": {
+          "records": 17095,
+          "benign": 5164,
+          "attack": 11931,
+          "families": {
+            "Benign": 5164,
+            "DDOS attack-HOIC": 3462,
+            "FTP-BruteForce": 3213,
+            "Bot": 2703,
+            "DDoS attacks-LOIC-HTTP": 2553
+          },
+          "row_ids_sha256": "a89586dc952cce65a0555de1419cfa56f3cfda71c1c14488ac54658fafa7b1d1"
+        },
+        "legacy": {
+          "missing": [
+            "ACK Flag Count",
+            "Average Packet Size",
+            "Avg Fwd Segment Size",
+            "Bwd IAT Max",
+            "Down/Up Ratio",
+            "Flow IAT Max",
+            "Fwd PSH Flags",
+            "PSH Flag Count"
+          ],
+          "macro_f1": 11.599802327148568,
+          "binary": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 11931,
+            "tn": 5164,
+            "f1": 0.0,
+            "recall": 0.0,
+            "fpr": 0.0
+          }
+        },
+        "corrected": {
+          "missing": [],
+          "macro_f1": 11.599802327148568,
+          "binary": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 11931,
+            "tn": 5164,
+            "f1": 0.0,
+            "recall": 0.0,
+            "fpr": 0.0
+          }
+        },
+        "changed_decisions": 0
+      },
+      "mixed_test": {
+        "population": {
+          "records": 4880,
+          "benign": 1500,
+          "attack": 3380,
+          "families": {
+            "Benign": 1500,
+            "DDOS attack-HOIC": 989,
+            "FTP-BruteForce": 914,
+            "Bot": 761,
+            "DDoS attacks-LOIC-HTTP": 716
+          },
+          "row_ids_sha256": "d1b712098865f05f9595206f16d382f68d7cf8befa7e5ffa435ba77dde22913b"
+        },
+        "legacy": {
+          "missing": [
+            "ACK Flag Count",
+            "Average Packet Size",
+            "Avg Fwd Segment Size",
+            "Bwd IAT Max",
+            "Down/Up Ratio",
+            "Flow IAT Max",
+            "Fwd PSH Flags",
+            "PSH Flag Count"
+          ],
+          "macro_f1": 11.755485893416928,
+          "binary": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 3380,
+            "tn": 1500,
+            "f1": 0.0,
+            "recall": 0.0,
+            "fpr": 0.0
+          }
+        },
+        "corrected": {
+          "missing": [],
+          "macro_f1": 11.755485893416928,
+          "binary": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 3380,
+            "tn": 1500,
+            "f1": 0.0,
+            "recall": 0.0,
+            "fpr": 0.0
+          }
+        },
+        "changed_decisions": 0
+      },
+      "macro_f1_definition": "Percent, unweighted mean of per-family F1 over mapped true families present."
+    }
+  },
+  "unsw": {
+    "files": [
+      "data/unsw/Data.csv",
+      "data/unsw/Label.csv"
+    ],
+    "split": "Within each raw family sample min(3000,n) without replacement, pandas seed 42 per family; sort original indices. First floor(70%) pool, 50-row gap, tail used for every detector and control. Exclude exact measurement duplicates of test from pool.",
+    "unit_limit": "Destination port absent; existing rule implementation defaults to zero. Partial-input diagnostic only.",
+    "pool": {
+      "records": 13796,
+      "benign": 2329,
+      "attack": 11467,
+      "families": {
+        "Benign": 2329,
+        "DoS": 2043,
+        "Exploits": 2038,
+        "Generic": 2009,
+        "Fuzzers": 1912,
+        "Reconnaissance": 1497,
+        "Shellcode": 1275,
+        "Backdoor": 300,
+        "Analysis": 223,
+        "Worms": 170
+      },
+      "row_ids_sha256": "576882fe480b954a0e75b4df7387a34ed31ef77340691abcdafb47e57aa0837c"
+    },
+    "hybrid": {
+      "tp": 1083,
+      "fp": 6,
+      "fn": 4610,
+      "tn": 607,
+      "f1": 31.937482,
+      "recall": 19.023362,
+      "fpr": 0.978793
+    },
+    "test": {
+      "records": 6306,
+      "benign": 613,
+      "attack": 5693,
+      "families": {
+        "Generic": 952,
+        "Exploits": 948,
+        "Fuzzers": 918,
+        "DoS": 915,
+        "Reconnaissance": 911,
+        "Shellcode": 669,
+        "Benign": 613,
+        "Analysis": 159,
+        "Backdoor": 149,
+        "Worms": 72
+      },
+      "row_ids_sha256": "11bf74eb841ee84929da13ce896a2e90151baece37e4228c609aed13aa260b8b"
+    },
+    "ml_missing": [
+      "Destination Port"
+    ],
+    "rule_missing": [
+      "Destination Port"
+    ],
+    "ml": {
+      "tp": 145,
+      "fp": 2,
+      "fn": 5548,
+      "tn": 611,
+      "f1": 4.965753,
+      "recall": 2.546988,
+      "fpr": 0.326264
+    },
+    "rules_plus_ml": {
+      "tp": 1083,
+      "fp": 6,
+      "fn": 4610,
+      "tn": 607,
+      "f1": 31.937482,
+      "recall": 19.023362,
+      "fpr": 0.978793
+    },
+    "always_attack": {
+      "tp": 5693,
+      "fp": 613,
+      "fn": 0,
+      "tn": 0,
+      "f1": 94.891241,
+      "recall": 100.0,
+      "fpr": 100.0
+    },
+    "always_benign": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 5693,
+      "tn": 613,
+      "f1": 0.0,
+      "recall": 0.0,
+      "fpr": 0.0
+    },
+    "rule_added": {
+      "INVARIANT_VOLUMETRIC_FLOOD": {
+        "tp": 938,
+        "fp": 4
+      },
+      "INVARIANT_PORT_SWEEP_UNACKED": {
+        "tp": 0,
+        "fp": 0
+      },
+      "INVARIANT_AUTH_PORT_BURST": {
+        "tp": 0,
+        "fp": 0
+      },
+      "INVARIANT_DOS_UNREPLIED_BURST": {
+        "tp": 0,
+        "fp": 0
+      }
+    },
+    "few_shot": {
+      "manifest": "unsw/runs.json",
+      "sha256": "98d82bd24d6991b221ac3c9786e9d130caaf249b73f31a6a13abb74cd253e673",
+      "mean_adapter_f1": {
+        "1": 98.90786039999999,
+        "5": 99.3036194,
+        "10": 99.4478766,
+        "15": 99.42519339999998
+      }
+    }
+  },
+  "cic2017": {
+    "data/raw/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv": {
+      "hybrid": {
+        "tp": 26789,
+        "fp": 3716,
+        "fn": 2,
+        "tn": 37157,
+        "f1": 93.510891,
+        "recall": 99.992535,
+        "fpr": 9.091576
+      },
+      "test": {
+        "records": 67664,
+        "benign": 40873,
+        "attack": 26791,
+        "families": {
+          "Normal": 40873,
+          "DDoS": 26791
+        },
+        "row_ids_sha256": "0f92e04bc08d8ea382db9d81576a44e29a6016182b64720ec7f2f54571f79131"
+      },
+      "ml_missing": [],
+      "rule_missing": [],
+      "ml": {
+        "tp": 26789,
+        "fp": 73,
+        "fn": 2,
+        "tn": 40800,
+        "f1": 99.860213,
+        "recall": 99.992535,
+        "fpr": 0.178602
+      },
+      "rules_plus_ml": {
+        "tp": 26789,
+        "fp": 3716,
+        "fn": 2,
+        "tn": 37157,
+        "f1": 93.510891,
+        "recall": 99.992535,
+        "fpr": 9.091576
+      },
+      "always_attack": {
+        "tp": 26791,
+        "fp": 40873,
+        "fn": 0,
+        "tn": 0,
+        "f1": 56.727542,
+        "recall": 100.0,
+        "fpr": 100.0
+      },
+      "always_benign": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 26791,
+        "tn": 40873,
+        "f1": 0.0,
+        "recall": 0.0,
+        "fpr": 0.0
+      },
+      "rule_added": {
+        "INVARIANT_VOLUMETRIC_FLOOD": {
+          "tp": 0,
+          "fp": 3495
+        },
+        "INVARIANT_PORT_SWEEP_UNACKED": {
+          "tp": 0,
+          "fp": 0
+        },
+        "INVARIANT_AUTH_PORT_BURST": {
+          "tp": 0,
+          "fp": 148
+        },
+        "INVARIANT_DOS_UNREPLIED_BURST": {
+          "tp": 0,
+          "fp": 0
+        }
+      }
+    },
+    "data/raw/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": {
+      "hybrid": {
+        "tp": 48957,
+        "fp": 4622,
+        "fn": 26,
+        "tn": 32174,
+        "f1": 95.468107,
+        "recall": 99.94692,
+        "fpr": 12.561148
+      },
+      "test": {
+        "records": 85779,
+        "benign": 36796,
+        "attack": 48983,
+        "families": {
+          "Port Scan": 48983,
+          "Normal": 36796
+        },
+        "row_ids_sha256": "4102e1dc424b1de2222198d9c324761690e1366eea6c4e577863b0aa12e2fea4"
+      },
+      "ml_missing": [],
+      "rule_missing": [],
+      "ml": {
+        "tp": 48957,
+        "fp": 169,
+        "fn": 26,
+        "tn": 36627,
+        "f1": 99.801241,
+        "recall": 99.94692,
+        "fpr": 0.459289
+      },
+      "rules_plus_ml": {
+        "tp": 48957,
+        "fp": 4622,
+        "fn": 26,
+        "tn": 32174,
+        "f1": 95.468107,
+        "recall": 99.94692,
+        "fpr": 12.561148
+      },
+      "always_attack": {
+        "tp": 48983,
+        "fp": 36796,
+        "fn": 0,
+        "tn": 0,
+        "f1": 72.695567,
+        "recall": 100.0,
+        "fpr": 100.0
+      },
+      "always_benign": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 48983,
+        "tn": 36796,
+        "f1": 0.0,
+        "recall": 0.0,
+        "fpr": 0.0
+      },
+      "rule_added": {
+        "INVARIANT_VOLUMETRIC_FLOOD": {
+          "tp": 0,
+          "fp": 4261
+        },
+        "INVARIANT_PORT_SWEEP_UNACKED": {
+          "tp": 0,
+          "fp": 0
+        },
+        "INVARIANT_AUTH_PORT_BURST": {
+          "tp": 0,
+          "fp": 192
+        },
+        "INVARIANT_DOS_UNREPLIED_BURST": {
+          "tp": 0,
+          "fp": 0
+        }
+      }
+    },
+    "data/raw/Friday-WorkingHours-Morning.pcap_ISCX.csv": {
+      "hybrid": {
+        "tp": 385,
+        "fp": 6014,
+        "fn": 58,
+        "tn": 50767,
+        "f1": 11.254019,
+        "recall": 86.907449,
+        "fpr": 10.591571
+      },
+      "test": {
+        "records": 57224,
+        "benign": 56781,
+        "attack": 443,
+        "families": {
+          "Normal": 56781,
+          "Botnet": 443
+        },
+        "row_ids_sha256": "aa87c25e8c6048171738c674e11bf5a534d409a22c1a828c0750e53c0b98efd8"
+      },
+      "ml_missing": [],
+      "rule_missing": [],
+      "ml": {
+        "tp": 385,
+        "fp": 80,
+        "fn": 58,
+        "tn": 56701,
+        "f1": 84.801762,
+        "recall": 86.907449,
+        "fpr": 0.140892
+      },
+      "rules_plus_ml": {
+        "tp": 385,
+        "fp": 6014,
+        "fn": 58,
+        "tn": 50767,
+        "f1": 11.254019,
+        "recall": 86.907449,
+        "fpr": 10.591571
+      },
+      "always_attack": {
+        "tp": 443,
+        "fp": 56781,
+        "fn": 0,
+        "tn": 0,
+        "f1": 1.536407,
+        "recall": 100.0,
+        "fpr": 100.0
+      },
+      "always_benign": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 443,
+        "tn": 56781,
+        "f1": 0.0,
+        "recall": 0.0,
+        "fpr": 0.0
+      },
+      "rule_added": {
+        "INVARIANT_VOLUMETRIC_FLOOD": {
+          "tp": 0,
+          "fp": 5509
+        },
+        "INVARIANT_PORT_SWEEP_UNACKED": {
+          "tp": 0,
+          "fp": 0
+        },
+        "INVARIANT_AUTH_PORT_BURST": {
+          "tp": 0,
+          "fp": 425
+        },
+        "INVARIANT_DOS_UNREPLIED_BURST": {
+          "tp": 0,
+          "fp": 0
+        }
+      }
+    },
+    "data/raw/Monday-WorkingHours.pcap_ISCX.csv": {
+      "hybrid": {
+        "tp": 0,
+        "fp": 6986,
+        "fn": 0,
+        "tn": 151809,
+        "f1": 0.0,
+        "recall": null,
+        "fpr": 4.399383
+      },
+      "test": {
+        "records": 158795,
+        "benign": 158795,
+        "attack": 0,
+        "families": {
+          "Normal": 158795
+        },
+        "row_ids_sha256": "c9b7c53c6980459943d083464064703dfea6fe934c9870aaa4c4572dafd9e3c1"
+      },
+      "ml_missing": [],
+      "rule_missing": [],
+      "ml": {
+        "tp": 0,
+        "fp": 324,
+        "fn": 0,
+        "tn": 158471,
+        "f1": 0.0,
+        "recall": null,
+        "fpr": 0.204037
+      },
+      "rules_plus_ml": {
+        "tp": 0,
+        "fp": 6986,
+        "fn": 0,
+        "tn": 151809,
+        "f1": 0.0,
+        "recall": null,
+        "fpr": 4.399383
+      },
+      "always_attack": {
+        "tp": 0,
+        "fp": 158795,
+        "fn": 0,
+        "tn": 0,
+        "f1": 0.0,
+        "recall": null,
+        "fpr": 100.0
+      },
+      "always_benign": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 158795,
+        "f1": null,
+        "recall": null,
+        "fpr": 0.0
+      },
+      "rule_added": {
+        "INVARIANT_VOLUMETRIC_FLOOD": {
+          "tp": 0,
+          "fp": 6359
+        },
+        "INVARIANT_PORT_SWEEP_UNACKED": {
+          "tp": 0,
+          "fp": 0
+        },
+        "INVARIANT_AUTH_PORT_BURST": {
+          "tp": 0,
+          "fp": 303
+        },
+        "INVARIANT_DOS_UNREPLIED_BURST": {
+          "tp": 0,
+          "fp": 0
+        }
+      }
+    },
+    "data/raw/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": {
+      "hybrid": {
+        "tp": 0,
+        "fp": 14060,
+        "fn": 0,
+        "tn": 72398,
+        "f1": 0.0,
+        "recall": null,
+        "fpr": 16.262231
+      },
+      "test": {
+        "records": 86458,
+        "benign": 86458,
+        "attack": 0,
+        "families": {
+          "Normal": 86458
+        },
+        "row_ids_sha256": "3ee4f0c33e927e954b4dce32b3cf0e67830e90ee8ff8696c90ae76d1ba728336"
+      },
+      "ml_missing": [],
+      "rule_missing": [],
+      "ml": {
+        "tp": 0,
+        "fp": 218,
+        "fn": 0,
+        "tn": 86240,
+        "f1": 0.0,
+        "recall": null,
+        "fpr": 0.252146
+      },
+      "rules_plus_ml": {
+        "tp": 0,
+        "fp": 14060,
+        "fn": 0,
+        "tn": 72398,
+        "f1": 0.0,
+        "recall": null,
+        "fpr": 16.262231
+      },
+      "always_attack": {
+        "tp": 0,
+        "fp": 86458,
+        "fn": 0,
+        "tn": 0,
+        "f1": 0.0,
+        "recall": null,
+        "fpr": 100.0
+      },
+      "always_benign": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 86458,
+        "f1": null,
+        "recall": null,
+        "fpr": 0.0
+      },
+      "rule_added": {
+        "INVARIANT_VOLUMETRIC_FLOOD": {
+          "tp": 0,
+          "fp": 13393
+        },
+        "INVARIANT_PORT_SWEEP_UNACKED": {
+          "tp": 0,
+          "fp": 0
+        },
+        "INVARIANT_AUTH_PORT_BURST": {
+          "tp": 0,
+          "fp": 449
+        },
+        "INVARIANT_DOS_UNREPLIED_BURST": {
+          "tp": 0,
+          "fp": 0
+        }
+      }
+    },
+    "data/raw/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": {
+      "hybrid": {
+        "tp": 0,
+        "fp": 6008,
+        "fn": 0,
+        "tn": 45012,
+        "f1": 0.0,
+        "recall": null,
+        "fpr": 11.775774
+      },
+      "test": {
+        "records": 51020,
+        "benign": 51020,
+        "attack": 0,
+        "families": {
+          "Normal": 51020
+        },
+        "row_ids_sha256": "176955ec85ba47d0253c8b8c7cc052ae76609c2a42766c7eab43290c16f54f71"
+      },
+      "ml_missing": [],
+      "rule_missing": [],
+      "ml": {
+        "tp": 0,
+        "fp": 147,
+        "fn": 0,
+        "tn": 50873,
+        "f1": 0.0,
+        "recall": null,
+        "fpr": 0.288122
+      },
+      "rules_plus_ml": {
+        "tp": 0,
+        "fp": 6008,
+        "fn": 0,
+        "tn": 45012,
+        "f1": 0.0,
+        "recall": null,
+        "fpr": 11.775774
+      },
+      "always_attack": {
+        "tp": 0,
+        "fp": 51020,
+        "fn": 0,
+        "tn": 0,
+        "f1": 0.0,
+        "recall": null,
+        "fpr": 100.0
+      },
+      "always_benign": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 51020,
+        "f1": null,
+        "recall": null,
+        "fpr": 0.0
+      },
+      "rule_added": {
+        "INVARIANT_VOLUMETRIC_FLOOD": {
+          "tp": 0,
+          "fp": 5405
+        },
+        "INVARIANT_PORT_SWEEP_UNACKED": {
+          "tp": 0,
+          "fp": 0
+        },
+        "INVARIANT_AUTH_PORT_BURST": {
+          "tp": 0,
+          "fp": 456
+        },
+        "INVARIANT_DOS_UNREPLIED_BURST": {
+          "tp": 0,
+          "fp": 0
+        }
+      }
+    },
+    "data/raw/Tuesday-WorkingHours.pcap_ISCX.csv": {
+      "hybrid": {
+        "tp": 2305,
+        "fp": 6050,
+        "fn": 0,
+        "tn": 125289,
+        "f1": 43.245779,
+        "recall": 100.0,
+        "fpr": 4.6064
+      },
+      "test": {
+        "records": 133644,
+        "benign": 131339,
+        "attack": 2305,
+        "families": {
+          "Normal": 131339,
+          "Brute Force": 2305
+        },
+        "row_ids_sha256": "55dccc3c8ba25326a19b859d3e3e0f711d16b8d2928477ddafde2d684c8e6e93"
+      },
+      "ml_missing": [],
+      "rule_missing": [],
+      "ml": {
+        "tp": 2305,
+        "fp": 42,
+        "fn": 0,
+        "tn": 131297,
+        "f1": 99.097163,
+        "recall": 100.0,
+        "fpr": 0.031978
+      },
+      "rules_plus_ml": {
+        "tp": 2305,
+        "fp": 6050,
+        "fn": 0,
+        "tn": 125289,
+        "f1": 43.245779,
+        "recall": 100.0,
+        "fpr": 4.6064
+      },
+      "always_attack": {
+        "tp": 2305,
+        "fp": 131339,
+        "fn": 0,
+        "tn": 0,
+        "f1": 3.390977,
+        "recall": 100.0,
+        "fpr": 100.0
+      },
+      "always_benign": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2305,
+        "tn": 131339,
+        "f1": 0.0,
+        "recall": 0.0,
+        "fpr": 0.0
+      },
+      "rule_added": {
+        "INVARIANT_VOLUMETRIC_FLOOD": {
+          "tp": 0,
+          "fp": 5654
+        },
+        "INVARIANT_PORT_SWEEP_UNACKED": {
+          "tp": 0,
+          "fp": 0
+        },
+        "INVARIANT_AUTH_PORT_BURST": {
+          "tp": 0,
+          "fp": 354
+        },
+        "INVARIANT_DOS_UNREPLIED_BURST": {
+          "tp": 0,
+          "fp": 0
+        }
+      }
+    },
+    "data/raw/Wednesday-workingHours.pcap_ISCX.csv": {
+      "hybrid": {
+        "tp": 6293,
+        "fp": 12393,
+        "fn": 2876,
+        "tn": 185807,
+        "f1": 45.183989,
+        "recall": 68.633439,
+        "fpr": 6.252775
+      },
+      "test": {
+        "records": 207369,
+        "benign": 198200,
+        "attack": 9169,
+        "families": {
+          "Normal": 198200,
+          "DoS": 9169
+        },
+        "row_ids_sha256": "93c274ed5aff53f479905850d195efc22d0e8abc3ddf49eb13ec7ea49b8dfd03"
+      },
+      "ml_missing": [],
+      "rule_missing": [],
+      "ml": {
+        "tp": 6293,
+        "fp": 218,
+        "fn": 2876,
+        "tn": 197982,
+        "f1": 80.267857,
+        "recall": 68.633439,
+        "fpr": 0.10999
+      },
+      "rules_plus_ml": {
+        "tp": 6293,
+        "fp": 12393,
+        "fn": 2876,
+        "tn": 185807,
+        "f1": 45.183989,
+        "recall": 68.633439,
+        "fpr": 6.252775
+      },
+      "always_attack": {
+        "tp": 9169,
+        "fp": 198200,
+        "fn": 0,
+        "tn": 0,
+        "f1": 8.468721,
+        "recall": 100.0,
+        "fpr": 100.0
+      },
+      "always_benign": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9169,
+        "tn": 198200,
+        "f1": 0.0,
+        "recall": 0.0,
+        "fpr": 0.0
+      },
+      "rule_added": {
+        "INVARIANT_VOLUMETRIC_FLOOD": {
+          "tp": 0,
+          "fp": 11527
+        },
+        "INVARIANT_PORT_SWEEP_UNACKED": {
+          "tp": 0,
+          "fp": 0
+        },
+        "INVARIANT_AUTH_PORT_BURST": {
+          "tp": 0,
+          "fp": 648
+        },
+        "INVARIANT_DOS_UNREPLIED_BURST": {
+          "tp": 0,
+          "fp": 0
+        }
+      }
+    }
+  },
+  "cic2017_split": "Per source CSV clean mapped finite rows, skip first floor(70%) plus 50, use remaining rows. Source fit and held-out row IDs are disjoint.",
+  "source_test_ids": "source-test-ids.json.gz",
+  "alias_sources": {
+    "dictionary": "https://www.unb.ca/cic/datasets/ids-2018.html",
+    "mirror": "https://huggingface.co/datasets/abluva/CSE-CIC-IDS2018-V2",
+    "UNB_table_3_identifiers": {
+      "Pkt_Size_Avg": "pkt_size_avg",
+      "Fwd_Seg_Size_Avg": "fw_seg_avg",
+      "Flow_IAT_Max": "fl_iat_max",
+      "Bwd_IAT_Max": "bw_iat_max",
+      "ACK_Flag_Cnt": "ack_cnt",
+      "PSH_Flag_Cnt": "pst_cnt",
+      "Fwd_PSH_Flags": "fw_psh_flag",
+      "Down/Up_Ratio": "down_up_ratio"
+    }
+  },
+  "cic2017_totals": {
+    "population": {
+      "benign": 760262,
+      "attack": 87691
+    },
+    "rule_added": {
+      "INVARIANT_VOLUMETRIC_FLOOD": {
+        "tp": 0,
+        "fp": 55603
+      },
+      "INVARIANT_PORT_SWEEP_UNACKED": {
+        "tp": 0,
+        "fp": 0
+      },
+      "INVARIANT_AUTH_PORT_BURST": {
+        "tp": 0,
+        "fp": 2975
+      },
+      "INVARIANT_DOS_UNREPLIED_BURST": {
+        "tp": 0,
+        "fp": 0
+      }
+    }
+  }
+}

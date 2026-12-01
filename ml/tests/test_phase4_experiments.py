@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
+import pytest
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -62,7 +63,11 @@ def test_ablation_and_few_shot_and_explainability_and_contamination():
     assert ab_rows[-1]["configuration"] == "Complete Kairo (4-Layer)"
 
     # 2. Few-shot curve
-    fs_rows = run_few_shot_curve(flows, (y != 0).astype(int), art, fractions=(0.0, 0.10), seeds=(42, 43))
+    with pytest.raises(ValueError, match="benign and attack"):
+        run_few_shot_curve(flows, (y != 0).astype(int), art)
+    fs_rows = run_few_shot_curve(flows, (y != 0).astype(int), art, fractions=(0.0, 0.10),
+                                 seeds=(42, 43), split_families=y_str, purge_gap=2)
+    assert fs_rows[0]["target_only_lr_f1_mean"] is None
     assert len(fs_rows) == 2
     assert fs_rows[0]["target_label_pct"] == 0.0
     assert fs_rows[1]["target_label_pct"] == 10.0

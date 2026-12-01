@@ -110,10 +110,10 @@ def _eval_config(
     return {
         "configuration": cfg["name"],
         "macro_f1": round(macro_f1 * 100, 2),
-        "binary_f1": round(binary_f1 * 100, 2),
+        "binary_f1": round(binary_f1 * 100, 2) if (true_att | pred_att).any() else None,
         "accuracy": round(acc * 100, 2),
-        "attack_recall": round(recall * 100, 2),
-        "fpr": round(fpr * 100, 3),
+        "attack_recall": round(recall * 100, 2) if true_att.any() else None,
+        "fpr": round(fpr * 100, 3) if (~true_att).any() else None,
         "total_ms": round(elapsed_ms, 2),
         "ms_per_1k_flows": round(elapsed_ms * 1000.0 / max(n, 1), 2),
         "short_circuit_pct": round(short_circuit_pct, 2),

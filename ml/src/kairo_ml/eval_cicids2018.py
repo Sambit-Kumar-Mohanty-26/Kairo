@@ -17,7 +17,21 @@ from kairo_ml.config import ARTIFACTS
 from kairo_ml.provenance import map_labels_with_audit, save_provenance
 
 # 2018 Column -> Kairo 30 Feature Name mapping
+# CICFlowMeter Table 3 documents measurement identity. The Abluva V2 mirror
+# scales these columns. Renaming them does not restore physical units.
+RESEARCH_ALIASES = {
+    "Pkt_Size_Avg": "Average Packet Size",
+    "Fwd_Seg_Size_Avg": "Avg Fwd Segment Size",
+    "Flow_IAT_Max": "Flow IAT Max",
+    "Bwd_IAT_Max": "Bwd IAT Max",
+    "ACK_Flag_Cnt": "ACK Flag Count",
+    "PSH_Flag_Cnt": "PSH Flag Count",
+    "Fwd_PSH_Flags": "Fwd PSH Flags",
+    "Down/Up_Ratio": "Down/Up Ratio",
+}
+
 MAP_2018_TO_KAIRO = {
+    **RESEARCH_ALIASES,
     "Pkt_Len_Mean": "Packet Length Mean",
     "Pkt_Len_Var": "Packet Length Variance",
     "Init_Bwd_Win_Byts": "Init_Win_bytes_backward",

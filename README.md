@@ -277,21 +277,21 @@ Engine benchmarks executed on Windows 11 (18-core Intel64, Python 3.13.1, [`ml/a
 
 ### 🌐 Multi-Domain Benchmark Suite & Verifiable Artifacts
 
-All evaluation runs below use a single frozen two-stage cascade (`research-frozen-cicids2017`) trained strictly on chronological 70% CICIDS2017 partitions (with train-only `77 -> 30` feature selection), persisted in [`ml/artifacts/experiments/springer_results.json`](ml/artifacts/experiments/springer_results.json):
+The archived CSE-CIC-IDS2018 few-shot test contained only attacks and is invalid as detection evidence. The replacement uses within-family row blocks from a scaled CSV mirror. The UNSW comparison uses one fixed set of original row IDs for all methods. Both are diagnostic evaluations. The source-only research cascade, calibrated anomaly model, target adapters and target-only classifiers are stored separately by run version.
 
-| Dataset | Environment & Split Protocol | Evaluated Flows | ML-Only (Zero-Shot / Test) | Complete 4-Layer Hybrid | 1% Target-Label Logit-Residual F1 | Verifiable Artifact File |
-| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **CICIDS2017 (Balanced)** | Chronological 30% held-out (50-row purge) | 26,748 flows | **92.99% Macro-F1** (`0.267%` FPR) | **92.60% Macro-F1** (`0.783%` FPR) | N/A (source domain) | [`springer_results.json`](ml/artifacts/experiments/springer_results.json) |
-| **CICIDS2017 (Uncapped)** | Full chronological 30% tail (natural prevalence) | 847,953 flows | **87.24% Macro-F1** (`0.167%` FPR) | **80.12% Macro-F1** (`0.600%` FPR) | N/A (source domain) | [`springer_results.json`](ml/artifacts/experiments/springer_results.json) |
-| **UNSW-NB15** | Chronological block (70% pool -> 30% future) | 21,185 flows | `5.20%` Binary F1 | `5.23%` Binary F1 | **97.88% ± 0.45%** *(5 seeds)* | [`springer_results.json`](ml/artifacts/experiments/springer_results.json) |
-| **CSE-CIC-IDS2018** | Chronological block (70% pool -> 30% future) | 17,095 flows | `11.60%` Macro-F1 (`0.0%` Bin F1) | `11.01%` Macro-F1 | **72.05% ± 9.90%** *(84.42% at 10–15%)* | [`springer_results.json`](ml/artifacts/experiments/springer_results.json) |
+| Research-v2 test | Benign / attack | ML-only attack F1 | Hybrid attack F1 | Always-attack F1 |
+|---|---:|---:|---:|---:|
+| CSE-CIC-IDS2018, corrected aliases | 1,500 / 3,380 | 0.00% | 0.00% | 81.84% |
+| UNSW-NB15, same sampled tail for every method | 613 / 5,693 | 4.97% | 31.94% | 94.89% |
+
+The hybrid uses the available flow record for rules and the source-calibrated anomaly fallback. Both target tables lack IP addresses, and UNSW also lacks destination port. The 2018 mirror scales the units used by physical rule thresholds. Every row links through the [audit manifest](ml/artifacts/experiments/research-v2/audit.json) to data hashes, class counts, coverage, test IDs and metric definitions. The [source fit manifest](ml/artifacts/experiments/research-v2/fit.json) identifies the fitted objects and exact source rows.
 
 > **Note on Exploratory Datasets (ToN-IoT & NSL-KDD):**  
 > ToN-IoT and NSL-KDD (`KDDTest+`) were prototyped via standalone evaluation scripts (`ml/src/kairo_ml/eval_ton_iot.py` and `eval_nsl_kdd.py`) mapping disparate external schemas to Kairo's taxonomy. They serve as exploratory proof-of-concept scripts and are not part of Kairo's native 30-feature production artifact suite.
 
 #### Key Empirical Findings (Verified & Honest Trade-Offs):
-1. **In-Domain Hybrid vs. ML-Only (Balanced & Uncapped):** On chronological CICIDS2017, `ML Only` outperforms `Complete 4-Layer` on both balanced (`92.99%` vs. `92.60%` Macro-F1; `0.267%` vs. `0.783%` FPR) and uncapped natural-prevalence (`847,953` flows: `87.24%` vs. `80.12%` Macro-F1; `0.167%` vs. `0.600%` FPR) splits because static rules add minor false positives in-domain.
-2. **Cross-Domain Covariate Shift & Chronological Few-Shot Recovery:** Zero-shot supervised ML collapses on shifted domains (`0.0%` Binary F1 on CSE-CIC-IDS2018, `5.20%` on UNSW-NB15). Under a strict **chronological future-block split** (past 70% pool, 50-flow purge gap, future 30% test, 5 seeds), Kairo's logit-space residual adapter recovers Binary Attack F1 to **72.05% ± 9.90%** at 1% and **84.42%** at 10–15% on CSE-CIC-IDS2018 (outperforming target-only RF/XGB at `63.70%`), and **97.88% ± 0.45%** (1%) to **99.27% ± 0.06%** (15%) on UNSW-NB15 while keeping base cascade weights frozen.
+1. **Rule effects.** On the uncapped source tails, additional alerts from the frozen rules were false positives. On UNSW the volumetric rule recovered missed attacks. Per-file and per-rule counts are in the audit manifest.
+2. **Target labels.** The corrected adapter, target-only baselines and constant controls share the same test IDs. The [2018 adaptation runs](ml/artifacts/experiments/research-v2/2018-corrected/runs.json) and [UNSW adaptation runs](ml/artifacts/experiments/research-v2/unsw/runs.json) identify each model, seed and labelled fit sample.
 3. **Interactive Validation Lab:**
    The operator console includes a built-in **Dataset Inspector (`/dashboard/inspector`)** enabling security teams to drag-and-drop external network PCAPs/CSVs, visualize Kolmogorov-Smirnov feature drift, and benchmark detection performance.
 
@@ -305,8 +305,9 @@ Kairo maintains automated test suites across every layer of the architecture (**
 # Test complete ML pipeline, short-circuiting, logit-adaptation & provenance (42/42 passing)
 python -m pytest ml/tests -q
 
-# Regenerate all zero-leakage multi-domain tables and hardware benchmarks
-PYTHONPATH=ml/src python -m kairo_ml.experiments.run_all
+# Create a new version, then evaluate it using its saved source checkpoint
+PYTHONPATH=ml/src python -m kairo_ml.experiments.persist_research ml/artifacts/experiments/research-next
+PYTHONPATH=ml/src python -m kairo_ml.experiments.frozen_audit ml/artifacts/experiments/research-next
 python scripts/benchmark_system.py
 
 # Run cross-network covariate shift and threshold calibration analysis

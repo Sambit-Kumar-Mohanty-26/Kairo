@@ -81,8 +81,8 @@ def run_baselines(
         results.append({
             "model": name,
             "macro_f1": round(macro_f1 * 100, 2),
-            "attack_recall": round(recall * 100, 2),
-            "fpr": round(fpr * 100, 3),
+            "attack_recall": round(recall * 100, 2) if true_att.any() else None,
+            "fpr": round(fpr * 100, 3) if (~true_att).any() else None,
             "train_sec": round(fit_s, 2),
             "ms_per_1k_flows": round(pred_ms * 1000.0 / max(len(X_test), 1), 2),
         })
