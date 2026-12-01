@@ -41,7 +41,7 @@ Kairo takes a fundamentally different approach:
 * **Multi-Domain Validation:** Evaluated across distinct enterprise and cloud environments (CICIDS2017 on-prem, UNSW-NB15 university, CSE-CIC-IDS2018 AWS Cloud), with exploratory prototyping on IoT and defense telemetry.
 * **Durable Edge Operations:** Sensors buffer telemetry locally in an SQLite Write-Ahead Log (WAL), surviving network cuts and server restarts with bounded-loss durable buffering within configured capacity.
 * **Resilient Distributed Ingestion:** Bounded asynchronous worker pool with edge backpressure shedding (HTTP 429), circuit breaking, and dead-letter queue (DLQ) isolation.
-* **Local Edge Aggregator:** Fronts 200+ edge sensors per LAN with sub-2ms 202 acks, Gzip stream compression (-82.1%), and a 500MB offline WAL queue.
+* **Local Edge Aggregator:** Fronts 200+ edge sensors per LAN with sub-2ms 202 acks, Gzip stream compression (-74.56%), and a 500MB offline WAL queue.
 * **Interactive Dataset Inspector & Validation Lab:** In-dashboard laboratory to test, visualize feature drift, and benchmark unknown external datasets directly from the UI.
 * **Cryptographic Model Governance:** SHA-256 pre-deserialization validation, versioned model lifecycle registry, automated candidate SLO gates, split-traffic canary routing, and automated rollback under candidate failure.
 * **Defense-in-Depth Authentication:** Role-Based Access Control (RBAC) paired with HttpOnly, SameSite=Lax refresh cookies to prevent XSS credential harvesting.
@@ -95,7 +95,7 @@ graph LR
     end
 
     WAL -.->|"Direct HTTPS"| API
-    AGG -->|"HTTPS / Gzip (-82.1%)"| API
+    AGG -->|"HTTPS / Gzip (-74.56%)"| API
     API -->|"Telemetry"| DASH
     TRIAGE -.->|"Feedback"| DB
 ```
@@ -266,52 +266,47 @@ python agent.py --url http://localhost:8000 --key ksk_your_sensor_key
 
 ## 📊 Benchmarks & Performance
 
-Engine benchmarks executed on standard commodity x86 hardware:
+Engine benchmarks executed on Windows 11 (18-core Intel64, Python 3.13.1, [`ml/artifacts/experiments/system_benchmark.json`](ml/artifacts/experiments/system_benchmark.json)):
 
 | Benchmark Stage | Implementation | Throughput / Latency |
 | :--- | :--- | :--- |
-| **Packet Dissection** | `FastPacketEngine` binary struct unpack | **489,522 packets/sec per core** |
-| **ML Batch Classification** | Vectorized C++ Booster Cascade | **19,467 flows/sec** (2.57 ms per 50-flow batch) |
-| **Telemetry Transport** | Gzip compressed batch streaming | **82.1% bandwidth reduction** (~38 KB per 500 flows) |
-| **Fleet Heartbeat Ingest** | Idempotent transaction + health derivation | **< 4 ms per heartbeat** |
-| **Telemetry Query Engine** | Composite index B-tree scan | **< 8 ms** (zero in-memory quicksort overhead) |
+| **Hybrid Batch Inference (50 flows)** | 4-Layer Staged Engine (0% short-circuit) | **37,730 flows/sec** (p50 `1.28 ms`, p95 `1.43 ms`) |
+| **Hybrid Burst Inference (1k flows)** | 4-Layer Staged Engine (40% short-circuit) | **135,847 flows/sec** (p50 `7.17 ms`, p95 `8.04 ms`, `+25.0%` vs ML-only) |
+| **Telemetry Transport** | Gzip compressed batch streaming (100 flows) | **74.56% bandwidth reduction** (`113,372 B -> 28,845 B`) |
+| **Durable Edge Queue** | SQLite Write-Ahead Log (WAL) | **100.0% recovery** (`50/50` batches post-restart) |
 
 ### 🌐 Multi-Domain Benchmark Suite & Verifiable Artifacts
 
-Single-dataset NIDS models collapse under covariate shift when evaluated on traffic from different network environments. To evaluate true enterprise generalization, Kairo benchmarks detection across diverse network environments, persisting reproducible evaluation artifacts in `ml/artifacts/`:
+All evaluation runs below use a single frozen two-stage cascade (`research-frozen-cicids2017`) trained strictly on chronological 70% CICIDS2017 partitions (with train-only `77 -> 30` feature selection), persisted in [`ml/artifacts/experiments/springer_results.json`](ml/artifacts/experiments/springer_results.json):
 
-| Dataset | Environment & Origin | Evaluated Flows | Baseline Macro-F1 | Layer 1 Hybrid Zero-Shot | Calibrated / Fused Macro-F1 | Verifiable Artifact File |
+| Dataset | Environment & Split Protocol | Evaluated Flows | ML-Only (Zero-Shot / Test) | Complete 4-Layer Hybrid | 1% Target-Label Logit-Residual F1 | Verifiable Artifact File |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **CICIDS2017** | Canadian Enterprise Office LAN (CSEC) | 50,648 held-out | **0.9945** (Acc: 99.90%) | **0.9945** | **0.9987** *(Fused)* | [`ml/artifacts/metrics.json`](ml/artifacts/metrics.json) |
-| **UNSW-NB15** | Australian Cyber Range Campus (UNSW) | 6,894 balanced / 447,915 full | 0.2037 *(bal)* / 0.3239 *(full)* | 0.3239 | **0.9215** *(Acc: 95.13%)* | [`ml/artifacts/generalization_benchmark.json`](ml/artifacts/generalization_benchmark.json) |
-| **CSE-CIC-IDS2018** | **Amazon AWS Cloud Infrastructure** | 17,095 flows | 0.1160 *(Acc: 30.21%)* | **0.7540** *(Acc: 75.62%)* | **0.9993** *(Acc: 99.93%)* | [`ml/artifacts/multidomain_benchmark.json`](ml/artifacts/multidomain_benchmark.json) |
+| **CICIDS2017** | Chronological 30% held-out (50-row purge) | 26,748 balanced | **92.99% Macro-F1** (`0.267%` FPR) | **92.60% Macro-F1** (`0.783%` FPR) | N/A (source domain) | [`springer_results.json`](ml/artifacts/experiments/springer_results.json) |
+| **UNSW-NB15** | Stratified across all 10 families | 21,185 flows | `4.78%` Binary F1 | `5.23%` Binary F1 | **98.55% ± 0.29%** *(5 seeds)* | [`springer_results.json`](ml/artifacts/experiments/springer_results.json) |
+| **CSE-CIC-IDS2018** | AWS Cloud 17k evaluation slice | 17,095 flows | `11.60%` Macro-F1 (`0.0%` Bin F1) | `11.01%` Macro-F1 | **98.92% ± 0.22%** *(5 seeds)* | [`springer_results.json`](ml/artifacts/experiments/springer_results.json) |
 
 > **Note on Exploratory Datasets (ToN-IoT & NSL-KDD):**  
-> ToN-IoT (*Industrial Smart IoT / ScienceDirect 2026 paper*) and NSL-KDD (*`KDDTest+`*) were prototyped via standalone evaluation scripts (`ml/src/kairo_ml/eval_ton_iot.py` and `eval_nsl_kdd.py`) mapping disparate external schemas (NetFlow-V2 and KDD 41-connection formats) to Kairo's taxonomy. They serve as exploratory proof-of-concept validations and are not part of Kairo's native 30-feature production artifact suite.
+> ToN-IoT and NSL-KDD (`KDDTest+`) were prototyped via standalone evaluation scripts (`ml/src/kairo_ml/eval_ton_iot.py` and `eval_nsl_kdd.py`) mapping disparate external schemas to Kairo's taxonomy. They serve as exploratory proof-of-concept scripts and are not part of Kairo's native 30-feature production artifact suite.
 
-#### Key Empirical Discoveries:
-1. **Behavioral Invariants Rescue Volumetric Cloud Zero-Shot:**
-   On AWS Cloud (CSE-CIC-IDS2018), pure supervised ML collapsed to 11.60% Macro-F1 (30.21% accuracy) because virtualized cloud interfaces and timing shifted predicted probabilities toward Normal. Layer 1 Behavioral Invariants intercepted **12,187 out of 17,095 flows (71.3% of the traffic)** out-of-the-box, boosting zero-shot Macro-F1 directly to **75.40%** with **100.0% recall across all 3,213 Brute Force flows** (persisted in `ml/artifacts/multidomain_benchmark.json`).
-2. **Sub-Second Rapid Adaptation:**
-   When domain adaptation is triggered with a 15% local calibration sample, Kairo's hierarchical cascade converges in **0.53 seconds** on standard CPU hardware, reaching **99.93% Macro-F1** on held-out AWS Cloud traffic.
+#### Key Empirical Findings (Verified & Honest Trade-Offs):
+1. **In-Domain Hybrid vs. ML-Only:** On chronological CICIDS2017, `ML Only` (`92.99%` Macro-F1, `0.267%` FPR) slightly outperforms `Complete 4-Layer` (`92.60%` Macro-F1, `0.783%` FPR) because static rules add minor false positives in-domain while short-circuiting `4.58%` of flows.
+2. **Cross-Domain Covariate Shift & 1% Logit-Residual Recovery:** Zero-shot supervised ML collapses on shifted domains (`0.0%` Binary F1 on CSE-CIC-IDS2018, `4.78%` on UNSW-NB15). Fitting Kairo's AES-256-GCM logit-space residual adapter on just **1% target labels** (fixed 30% held-out target test set, 5 seeds) recovers Binary Attack F1 to **98.92% ± 0.22%** (CSE-CIC-IDS2018) and **98.55% ± 0.29%** (UNSW-NB15), comparable to target-only linear/tree models while keeping base cascade weights frozen.
 3. **Interactive Validation Lab:**
-   The operator console includes a built-in **Dataset Inspector (`/dashboard/inspector`)** enabling security teams to drag-and-drop external network PCAPs/CSVs, visualize Kolmogorov-Smirnov feature drift, and benchmark zero-shot vs calibrated detection performance in real-time.
+   The operator console includes a built-in **Dataset Inspector (`/dashboard/inspector`)** enabling security teams to drag-and-drop external network PCAPs/CSVs, visualize Kolmogorov-Smirnov feature drift, and benchmark detection performance.
 
 ---
 
 ## 🧪 Testing & Quality Assurance
 
-Kairo maintains automated test suites across every layer of the architecture (**20 unit tests across pipeline and hybrid layers**):
+Kairo maintains automated test suites across every layer of the architecture (**42 ML unit & integration tests passing**):
 
 ```bash
-# Test complete ML pipeline and 4-layer hybrid defense (20/20 passing)
-cd ml && python -m pytest tests/
+# Test complete ML pipeline, short-circuiting, logit-adaptation & provenance (42/42 passing)
+python -m pytest ml/tests -q
 
-# Run multi-domain benchmark audit and persist artifact
-cd ml && python -m kairo_ml.eval_hybrid_multidomain
-cd ml && python -m kairo_ml.eval_cicids2018
-cd ml && python -m kairo_ml.eval_ton_iot
-cd ml && python -m kairo_ml.eval_nsl_kdd
+# Regenerate all zero-leakage multi-domain tables and hardware benchmarks
+PYTHONPATH=ml/src python -m kairo_ml.experiments.run_all
+python scripts/benchmark_system.py
 
 # Run cross-network covariate shift and threshold calibration analysis
 cd ml && python -m kairo_ml.shift_analysis

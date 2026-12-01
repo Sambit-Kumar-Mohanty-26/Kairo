@@ -33,7 +33,7 @@ from ..eval_cicids2018 import LABEL_MAP_2018, MAP_2018_TO_KAIRO
 from ..generalize import RENAME as UNSW_RENAME, UNSW as UNSW_DIR, UNSW_LABELS
 from ..provenance import chronological_session_split, map_labels_with_audit
 from ..selection import select
-from .ablation import run_ablation
+from .ablation import CONFIGS, _eval_config, run_ablation
 from .baselines import run_baselines
 from .contamination import run_contamination_study
 from .explainability_eval import run_explainability_benchmark
@@ -44,9 +44,9 @@ def _load_cicids2017_full_chronological(
     train_cap_per_class: int = 12_000,
     test_cap_per_class: int = 6_000,
     seed: int = 42,
-) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, dict]:
     """Read ALL rows of all 8 CICIDS2017 CSVs, split chronologically per file."""
-    train_parts, test_parts = [], []
+    train_parts, test_parts, test_uncapped_parts = [], [], []
     total_raw_rows = 0
     total_finite_rows = 0
 
@@ -60,9 +60,11 @@ def _load_cicids2017_full_chronological(
         tr, te = chronological_session_split(df_clean, train_frac=0.70, purge_gap=50)
         train_parts.append(cap(tr, min(train_cap_per_class, len(tr)), seed=seed))
         test_parts.append(cap(te, min(test_cap_per_class, len(te)), seed=seed))
+        test_uncapped_parts.append(te)
 
     train_df = cap(pd.concat(train_parts, ignore_index=True), train_cap_per_class, seed=seed)
     test_df = cap(pd.concat(test_parts, ignore_index=True), test_cap_per_class, seed=seed)
+    test_uncapped_df = pd.concat(test_uncapped_parts, ignore_index=True)
 
     # Align numeric columns present in both partitions
     common_cols = sorted(
@@ -71,18 +73,21 @@ def _load_cicids2017_full_chronological(
     )
     train_df = train_df[common_cols + ["y"]].fillna(0.0)
     test_df = test_df[common_cols + ["y"]].fillna(0.0)
+    test_uncapped_df = test_uncapped_df[common_cols + ["y"]].fillna(0.0)
 
     prov = {
         "dataset": "CICIDS2017",
-        "sampling_note": "full_8_files_chronological_70_30_with_50row_purge_then_stratified_cap",
+        "sampling_note": "full_8_files_chronological_70_30_with_50row_purge",
         "total_raw_rows": total_raw_rows,
         "total_finite_rows": total_finite_rows,
         "train_rows": int(len(train_df)),
-        "test_rows": int(len(test_df)),
+        "test_rows_balanced": int(len(test_df)),
+        "test_rows_uncapped": int(len(test_uncapped_df)),
         "train_class_counts": {str(k): int(v) for k, v in train_df["y"].value_counts().items()},
-        "test_class_counts": {str(k): int(v) for k, v in test_df["y"].value_counts().items()},
+        "test_class_counts_balanced": {str(k): int(v) for k, v in test_df["y"].value_counts().items()},
+        "test_class_counts_uncapped": {str(k): int(v) for k, v in test_uncapped_df["y"].value_counts().items()},
     }
-    return train_df, test_df, prov
+    return train_df, test_df, test_uncapped_df, prov
 
 
 def _train_frozen_research_model(
@@ -180,7 +185,7 @@ def main() -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     print("1/6 Loading FULL CICIDS2017 files with chronological zero-leakage splits...")
-    train_2017, test_2017, prov_2017 = _load_cicids2017_full_chronological()
+    train_2017, test_2017, test_uncapped_2017, prov_2017 = _load_cicids2017_full_chronological()
 
     print("2/6 Training frozen research Cascade model strictly on chronological train partition...")
     art, features, sel_trace = _train_frozen_research_model(train_2017, k=30, seed=42)
@@ -207,6 +212,16 @@ def main() -> dict:
     print("3/6 Running 7-Row Layer Ablation & 5-Model Baselines (CICIDS2017 held-out test)...")
     ablation_2017 = run_ablation(flows_2017, y_te_str, art, anom)
     baseline_rows = run_baselines(X_tr, y_tr_idx, X_te, y_te_idx, normal_code=0, seed=42)
+
+    print("3b/6 Running Uncapped Natural-Prevalence Evaluation (CICIDS2017 full chronological 30% tail)...")
+    from ..threat_intel import ThreatIntelEngine
+    intel_clean = ThreatIntelEngine(auto_load_cache=False)
+    flows_uncapped = test_uncapped_2017[features].to_dict(orient="records")
+    y_uncapped_str = test_uncapped_2017["y"].to_numpy()
+    ablation_2017_uncapped = [
+        _eval_config(flows_uncapped, y_uncapped_str, art, anom, intel_clean, CONFIGS[0]),  # ML Only
+        _eval_config(flows_uncapped, y_uncapped_str, art, anom, intel_clean, CONFIGS[-1]), # Complete Kairo
+    ]
 
     print("4/6 Running Explainability Benchmark (|z|*GI vs Exact TreeSHAP)...")
     explain_stats = run_explainability_benchmark(art, X_te, max_samples=1000)
@@ -257,6 +272,7 @@ def main() -> dict:
             "feature_selection": sel_trace,
         },
         "ablation_cicids2017": ablation_2017,
+        "ablation_cicids2017_uncapped": ablation_2017_uncapped,
         "ablation_cicids2018": ablation_2018,
         "ablation_unsw_nb15": ablation_unsw,
         "baselines_cicids2017": baseline_rows,

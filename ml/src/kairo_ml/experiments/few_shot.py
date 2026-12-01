@@ -1,20 +1,30 @@
 """Experiment 2: Cross-Domain Few-Shot Adaptation Curves (0% to 15%).
 
 Evaluates logit-space residual TenantAdapter recovery on a FIXED held-out
-target test partition across 5 random seeds, compared against a target-only
-L2 Logistic Regression baseline trained on the exact same few-shot samples.
+target test partition across 5 random seeds, compared against target-only
+Logistic Regression, Random Forest, and XGBoost baselines trained on the
+exact same few-shot samples, with 95% confidence intervals.
 """
 
 from __future__ import annotations
 
+import math
 from typing import Any, Mapping, Sequence
 import numpy as np
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score
 from sklearn.preprocessing import StandardScaler
+import xgboost as xgb
 
 from ..adapt import TenantAdapter
 from ..hybrid import _cascade_predict_proba
+
+
+def _ci95(vals: list[float]) -> float:
+    if len(vals) <= 1:
+        return 0.0
+    return 1.96 * float(np.std(vals, ddof=1)) / math.sqrt(len(vals))
 
 
 def run_few_shot_curve(
@@ -25,7 +35,7 @@ def run_few_shot_curve(
     seeds: Sequence[int] = (42, 43, 44, 45, 46),
     test_frac: float = 0.30,
 ) -> list[dict[str, Any]]:
-    """Measure binary attack F1, recall, and FPR on a fixed 30% target test set."""
+    """Measure binary attack F1, recall, FPR, and 95% CIs on a fixed 30% target test set."""
     features = art["features"]
     normal_idx = int(art.get("_cascade_normal", 0))
     n = len(flows)
@@ -38,7 +48,7 @@ def run_few_shot_curve(
     probs, _ = _cascade_predict_proba(art, x_matrix)
     p_attack_base = np.clip(1.0 - probs[:, normal_idx], 1e-4, 1.0 - 1e-4)
 
-    # Fixed independent target test split (last 30% after deterministic shuffle)
+    # Fixed independent target test split (deterministic 30% holdout)
     split_rng = np.random.RandomState(42)
     all_idx = split_rng.permutation(n)
     n_test = max(1, int(n * test_frac))
@@ -49,7 +59,8 @@ def run_few_shot_curve(
     summary = []
     for frac in fractions:
         f1s, recs, fprs = [], [], []
-        lr_f1s = []
+        lr_f1s, rf_f1s, xgb_f1s = [], [], []
+
         for seed in seeds:
             rng = np.random.RandomState(seed)
             k_adapt = int(len(pool_idx) * frac)
@@ -70,20 +81,36 @@ def run_few_shot_curve(
                         for i in test_idx
                     ])
 
-                    # Target-only Logistic Regression baseline on exact same samples
                     scaler = StandardScaler()
                     X_ad = scaler.fit_transform(x_matrix[adapt_idx])
                     X_te = scaler.transform(x_matrix[test_idx])
+
                     lr_clf = LogisticRegression(max_iter=500, C=1.0, random_state=seed)
                     lr_clf.fit(X_ad, y_binary[adapt_idx])
-                    lr_pred = lr_clf.predict(X_te)
-                    lr_f1s.append(float(f1_score(y_test, lr_pred, zero_division=0)))
+                    lr_f1s.append(float(f1_score(y_test, lr_clf.predict(X_te), zero_division=0)))
+
+                    rf_clf = RandomForestClassifier(n_estimators=100, n_jobs=-1, random_state=seed)
+                    rf_clf.fit(X_ad, y_binary[adapt_idx])
+                    rf_f1s.append(float(f1_score(y_test, rf_clf.predict(X_te), zero_division=0)))
+
+                    xgb_clf = xgb.XGBClassifier(
+                        n_estimators=100, max_depth=4, learning_rate=0.1,
+                        n_jobs=-1, random_state=seed, eval_metric="logloss",
+                    )
+                    xgb_clf.fit(X_ad, y_binary[adapt_idx])
+                    xgb_f1s.append(float(f1_score(y_test, xgb_clf.predict(X_te), zero_division=0)))
                 else:
                     eval_pred = (p_attack_base[test_idx] >= 0.5).astype(int)
-                    lr_f1s.append(0.0)
+                    z_f1 = float(f1_score(y_test, eval_pred, zero_division=0))
+                    lr_f1s.append(z_f1)
+                    rf_f1s.append(z_f1)
+                    xgb_f1s.append(z_f1)
             else:
                 eval_pred = (p_attack_base[test_idx] >= 0.5).astype(int)
-                lr_f1s.append(float(f1_score(y_test, eval_pred, zero_division=0)))
+                z_f1 = float(f1_score(y_test, eval_pred, zero_division=0))
+                lr_f1s.append(z_f1)
+                rf_f1s.append(z_f1)
+                xgb_f1s.append(z_f1)
 
             f1s.append(float(f1_score(y_test, eval_pred, zero_division=0)))
             att = y_test == 1
@@ -94,11 +121,17 @@ def run_few_shot_curve(
             "target_label_pct": round(frac * 100, 1),
             "f1_mean": round(float(np.mean(f1s)) * 100, 2),
             "f1_std": round(float(np.std(f1s)) * 100, 2),
+            "f1_ci95": round(_ci95(f1s) * 100, 2),
             "recall_mean": round(float(np.mean(recs)) * 100, 2),
             "recall_std": round(float(np.std(recs)) * 100, 2),
             "fpr_mean": round(float(np.mean(fprs)) * 100, 3),
             "fpr_std": round(float(np.std(fprs)) * 100, 3),
             "target_only_lr_f1_mean": round(float(np.mean(lr_f1s)) * 100, 2),
+            "target_only_lr_f1_ci95": round(_ci95(lr_f1s) * 100, 2),
+            "target_only_rf_f1_mean": round(float(np.mean(rf_f1s)) * 100, 2),
+            "target_only_rf_f1_ci95": round(_ci95(rf_f1s) * 100, 2),
+            "target_only_xgb_f1_mean": round(float(np.mean(xgb_f1s)) * 100, 2),
+            "target_only_xgb_f1_ci95": round(_ci95(xgb_f1s) * 100, 2),
         })
 
     return summary

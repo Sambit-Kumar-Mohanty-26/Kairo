@@ -22,7 +22,7 @@ from pydantic import BaseModel, Field
 from . import __version__
 from .config import ARTIFACTS, METRICS_PATH, MODEL_PATH
 from .infer import load, predict
-from .hybrid import hybrid_predict
+from .hybrid import _cascade_predict_proba, hybrid_predict
 from .registry import get_registry
 from .threat_intel import threat_intel
 from .anomaly import baseline_engine
@@ -275,18 +275,37 @@ def threat_intel_add_indicator(req: ThreatIndicatorRequest) -> dict:
 
 @app.post("/v1/adapt/calibrate", dependencies=[Depends(require_ml_auth)])
 def adapt_calibrate(req: AdaptCalibrateRequest) -> dict:
-    """Fit or update a tenant-specific residual adapter from analyst triage feedback."""
+    """Fit or update a tenant-specific logit-residual adapter from analyst triage feedback."""
     if len(req.samples) != len(req.labels):
         raise HTTPException(422, "samples and labels must have equal length.")
     adapter = adapt_registry.get(req.tenant_id) or TenantAdapter()
+
+    base_probs: list[float] | None = None
     try:
-        metrics = adapter.fit(req.samples, req.labels)
+        art = load()
+        features = art["features"]
+        normal_idx = int(art.get("_cascade_normal", 0))
+        import numpy as np
+        x_sub = np.asarray(
+            [[float(s.get(c, 0.0)) for c in features] for s in req.samples],
+            dtype=np.float32,
+        )
+        x_sub = np.nan_to_num(x_sub, nan=0.0, posinf=1e6, neginf=-1e6)
+        probs, ml_ok = _cascade_predict_proba(art, x_sub)
+        if ml_ok:
+            base_probs = np.clip(1.0 - probs[:, normal_idx], 1e-4, 1.0 - 1e-4).tolist()
+    except Exception:
+        base_probs = None
+
+    try:
+        metrics = adapter.fit(req.samples, req.labels, base_probs=base_probs)
     except ValueError as e:
         raise HTTPException(422, str(e)) from e
     adapt_registry.set(req.tenant_id, adapter)
     return {
         "ok": True,
         "tenant_id": req.tenant_id,
+        "used_base_logits": base_probs is not None,
         "metrics": metrics,
         "weights_json": adapter.to_json(),
     }
