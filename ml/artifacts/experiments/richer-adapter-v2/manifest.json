@@ -3,9 +3,9 @@
   "error": null,
   "elapsed_seconds": 111.86373490000551,
   "code": {
-    "protocol.json": "7c0c4b30384b9e0f0d61521ad42450d498cfd7a5056c2737c2cc78159e6cd239",
-    "run.py": "e2d66c8cc5dc6fa1eaec9ed5f83f36ed4dfaa0dde4c45eee44cecc39aa4cf573",
-    "adapters.py": "83a0537b53e37e3b4d6baebe9402d9fbbc85d1d845f33876cdce68437273314f"
+    "protocol.json": "2d7ebd4d882aae32337d49d435e4d8de93a1d067b3468fdfc2e131ce79b8f393",
+    "run.py": "37e9d9adb5a971a79a8dd8b179d8efcf7c4be3b225eb127a64e2201e9c03e4c0",
+    "adapters.py": "f0b90edc73cc587799776f0d36a0ae5ab8a08d71473bba24a8bcf7e4d328c36c"
   },
   "inputs": {
     "artifacts/experiments/research-v2/audit.json": "1c02c414c2f232259e753ea62c7389b4fdc8781dac18c2a8f12b7eaa6ae4098c",
@@ -213,8 +213,9 @@
     "2018-corrected/runs.json": "55cb9b3f6e9c15bfbf5abc24ab02fe56cf1206b217ae05840f6f26a1f7d4e571",
     "few-shot-summary-richer.csv": "00ce696619c166ec99d568df95095ea686eaad273e4a020f9c63dafc79aa47b8",
     "leaf-coverage.csv": "94300a9bf7f38af107d178b7aafc22cbad15ee77759498734930b7463f0ca6b4",
+    "leaf-weight-norms.csv": "af2fe28b7ddc5462005d00feb168950f29f91566170f381c86e710b45ab7741e",
     "paired-tests.csv": "995d9f62252a65861db332fdfd9e53c7a3176aaa05955734b0e6dd1bf992bec5",
-    "REPORT.md": "d3aceb99d264b2efe6e533143d29b6ef95bd0a2ad0db375b94c489d48e16ef8b",
+    "REPORT.md": "d898d26ea0d3ebc39ee6530a198d17e7387b9ea807fc9c7428c65a1a59382b05",
     "unsw/runs.json": "1bb02dbb2735601516aac7704c7ed9399b082901213b7b495fdbc38df1d0199d"
   },
   "environment": {
@@ -226,5 +227,49 @@
     "xgboost": "3.4.1"
   },
   "reproduction": "All exact ordered IDs and all A/zero-budget confusion counts verified before richer arms.",
-  "metric_scope": "Attack F1 primary; balanced accuracy, FPR, family detection or benign specificity, confusion counts, always-attack gain, timing, selected config, leaf coverage secondary. Paired D vs fixed/tuned XGB, B vs B0, C vs C0, S vs S0. Nominal 95% t-interval across the five repeated labelled draws on the same test rows; descriptive only, overlapping draws and fixed test prevent network-level inference. Label intervals wholly above/below zero beats/loses; otherwise inconclusive."
+  "metric_scope": "Attack F1 primary; balanced accuracy, FPR, family detection or benign specificity, confusion counts, always-attack gain, timing, selected config, leaf coverage secondary. Paired D vs fixed/tuned XGB, B vs B0, C vs C0, S vs S0. Nominal 95% t-interval across the five repeated labelled draws on the same test rows; descriptive only, overlapping draws and fixed test prevent network-level inference. Label intervals wholly above/below zero beats/loses; otherwise inconclusive.",
+  "replay": {
+    "commit": "521e325d3b1f0edd0d7e0239c3031f2a70efeab3",
+    "elapsed_seconds": 184.17402780000702,
+    "outputs": {
+      "2018-corrected/runs.json": {
+        "original_sha256": "55cb9b3f6e9c15bfbf5abc24ab02fe56cf1206b217ae05840f6f26a1f7d4e571",
+        "replay_sha256": "c1eb488b568b04e08ae2c5a7f51ae9290b8abf49b698e60ab4baac189b96ecf3",
+        "byte_identical": false,
+        "equal_excluding_wall_clock_fields": true
+      },
+      "few-shot-summary-richer.csv": {
+        "original_sha256": "00ce696619c166ec99d568df95095ea686eaad273e4a020f9c63dafc79aa47b8",
+        "replay_sha256": "cca993d4366af1ea6447b0bfd3a4dfa75486513bc547b770ddaa650da17f62ec",
+        "byte_identical": false,
+        "equal_excluding_wall_clock_fields": true
+      },
+      "leaf-coverage.csv": {
+        "original_sha256": "94300a9bf7f38af107d178b7aafc22cbad15ee77759498734930b7463f0ca6b4",
+        "replay_sha256": "004f07b1d21e0334babbf195b1ece3298d89cd8adf797b8322596d2969d8f405",
+        "byte_identical": false,
+        "equal_excluding_wall_clock_fields": true
+      },
+      "paired-tests.csv": {
+        "original_sha256": "995d9f62252a65861db332fdfd9e53c7a3176aaa05955734b0e6dd1bf992bec5",
+        "replay_sha256": "995d9f62252a65861db332fdfd9e53c7a3176aaa05955734b0e6dd1bf992bec5",
+        "byte_identical": true,
+        "equal_excluding_wall_clock_fields": true
+      },
+      "REPORT.md": {
+        "original_sha256": "d3aceb99d264b2efe6e533143d29b6ef95bd0a2ad0db375b94c489d48e16ef8b",
+        "replay_sha256": "d3aceb99d264b2efe6e533143d29b6ef95bd0a2ad0db375b94c489d48e16ef8b",
+        "byte_identical": true,
+        "equal_excluding_wall_clock_fields": true
+      },
+      "unsw/runs.json": {
+        "original_sha256": "1bb02dbb2735601516aac7704c7ed9399b082901213b7b495fdbc38df1d0199d",
+        "replay_sha256": "bf79901aed8f14a9bb45c5d86148fdc7c78e86a3f1c6fbf3c650ef03ac503257",
+        "byte_identical": false,
+        "equal_excluding_wall_clock_fields": true
+      }
+    },
+    "comparison": "Exact bytes compared first. Deterministic fields equal after excluding wall-clock fields containing seconds. Preserve original timings.",
+    "diagnosis": "Post-hoc read-only fits at the saved C and C0 configurations. No change to the experiment or frozen weights."
+  }
 }
