@@ -1,0 +1,317 @@
+{
+  "cic_rows": 0,
+  "nf_rows": 23008,
+  "membership_status": {
+    "CIC": {},
+    "NF": {
+      "unresolved": 30,
+      "unique": 22978
+    }
+  },
+  "flow_labels": {
+    "CIC": {},
+    "NF": {
+      "unknown_or_conflicting": 11480,
+      "Benign": 10756,
+      "DoS": 32,
+      "Exploits": 241,
+      "Reconnaissance": 112,
+      "Generic": 34,
+      "Shellcode": 19,
+      "Fuzzers": 330,
+      "Worms": 3,
+      "Backdoor": 1
+    }
+  },
+  "component_counts": {
+    "unknown_or_conflicting": {
+      "membership_unresolved": 30,
+      "unmatched_NF": 11450
+    },
+    "Benign": {
+      "unmatched_NF": 10756
+    },
+    "DoS": {
+      "unmatched_NF": 32
+    },
+    "Exploits": {
+      "unmatched_NF": 241
+    },
+    "Reconnaissance": {
+      "unmatched_NF": 112
+    },
+    "Generic": {
+      "unmatched_NF": 34
+    },
+    "Shellcode": {
+      "unmatched_NF": 19
+    },
+    "Fuzzers": {
+      "unmatched_NF": 330
+    },
+    "Worms": {
+      "unmatched_NF": 3
+    },
+    "Backdoor": {
+      "unmatched_NF": 1
+    }
+  },
+  "reference_packets": {
+    "unknown_or_conflicting": {
+      "packets": 530144,
+      "captured_bytes": 217927303,
+      "labelled_both": 0,
+      "exact_labelled_packets": 0
+    },
+    "Benign": {
+      "packets": 1191624,
+      "captured_bytes": 688968240,
+      "labelled_both": 0,
+      "exact_labelled_packets": 0
+    },
+    "Backdoor": {
+      "packets": 40,
+      "captured_bytes": 2848,
+      "labelled_both": 0,
+      "exact_labelled_packets": 0
+    },
+    "DoS": {
+      "packets": 16650,
+      "captured_bytes": 17516245,
+      "labelled_both": 0,
+      "exact_labelled_packets": 0
+    },
+    "Exploits": {
+      "packets": 41962,
+      "captured_bytes": 38474052,
+      "labelled_both": 0,
+      "exact_labelled_packets": 0
+    },
+    "Fuzzers": {
+      "packets": 14814,
+      "captured_bytes": 5181622,
+      "labelled_both": 0,
+      "exact_labelled_packets": 0
+    },
+    "Generic": {
+      "packets": 3042,
+      "captured_bytes": 2641745,
+      "labelled_both": 0,
+      "exact_labelled_packets": 0
+    },
+    "Reconnaissance": {
+      "packets": 1826,
+      "captured_bytes": 135768,
+      "labelled_both": 0,
+      "exact_labelled_packets": 0
+    },
+    "Shellcode": {
+      "packets": 250,
+      "captured_bytes": 21498,
+      "labelled_both": 0,
+      "exact_labelled_packets": 0
+    },
+    "Worms": {
+      "packets": 328,
+      "captured_bytes": 320622,
+      "labelled_both": 0,
+      "exact_labelled_packets": 0
+    }
+  },
+  "capture_common_labelled_packet_fraction": 0.0,
+  "coverage_definition": "Common-labelled packets here are an upper bound: both memberships reconstructed and packet independently labelled. Flow-level and exact gates can only reduce coverage.",
+  "exact_labelled_pairs": {},
+  "windows": [
+    {
+      "start_utc_epoch_s": 1421927340,
+      "packets": 8,
+      "captured_bytes": 1224,
+      "reference_labelled": 0,
+      "both_memberships": 0,
+      "common_exact_labelled": 0,
+      "unsupported_or_unlabelled": 8,
+      "unmatched_or_unresolved": 8,
+      "alerts": null
+    },
+    {
+      "start_utc_epoch_s": 1421927400,
+      "packets": 88858,
+      "captured_bytes": 31772671,
+      "reference_labelled": 81040,
+      "both_memberships": 0,
+      "common_exact_labelled": 0,
+      "unsupported_or_unlabelled": 7818,
+      "unmatched_or_unresolved": 88858,
+      "alerts": null
+    },
+    {
+      "start_utc_epoch_s": 1421927460,
+      "packets": 127118,
+      "captured_bytes": 68440302,
+      "reference_labelled": 96171,
+      "both_memberships": 0,
+      "common_exact_labelled": 0,
+      "unsupported_or_unlabelled": 30947,
+      "unmatched_or_unresolved": 127118,
+      "alerts": null
+    },
+    {
+      "start_utc_epoch_s": 1421927520,
+      "packets": 128142,
+      "captured_bytes": 72302271,
+      "reference_labelled": 92654,
+      "both_memberships": 0,
+      "common_exact_labelled": 0,
+      "unsupported_or_unlabelled": 35488,
+      "unmatched_or_unresolved": 128142,
+      "alerts": null
+    },
+    {
+      "start_utc_epoch_s": 1421927580,
+      "packets": 123370,
+      "captured_bytes": 74237503,
+      "reference_labelled": 89286,
+      "both_memberships": 0,
+      "common_exact_labelled": 0,
+      "unsupported_or_unlabelled": 34084,
+      "unmatched_or_unresolved": 123370,
+      "alerts": null
+    },
+    {
+      "start_utc_epoch_s": 1421927640,
+      "packets": 113164,
+      "captured_bytes": 60425102,
+      "reference_labelled": 82570,
+      "both_memberships": 0,
+      "common_exact_labelled": 0,
+      "unsupported_or_unlabelled": 30594,
+      "unmatched_or_unresolved": 113164,
+      "alerts": null
+    },
+    {
+      "start_utc_epoch_s": 1421927700,
+      "packets": 125218,
+      "captured_bytes": 72936713,
+      "reference_labelled": 92942,
+      "both_memberships": 0,
+      "common_exact_labelled": 0,
+      "unsupported_or_unlabelled": 32276,
+      "unmatched_or_unresolved": 125218,
+      "alerts": null
+    },
+    {
+      "start_utc_epoch_s": 1421927760,
+      "packets": 104355,
+      "captured_bytes": 55310319,
+      "reference_labelled": 72146,
+      "both_memberships": 0,
+      "common_exact_labelled": 0,
+      "unsupported_or_unlabelled": 32209,
+      "unmatched_or_unresolved": 104355,
+      "alerts": null
+    },
+    {
+      "start_utc_epoch_s": 1421927820,
+      "packets": 116363,
+      "captured_bytes": 67485629,
+      "reference_labelled": 82725,
+      "both_memberships": 0,
+      "common_exact_labelled": 0,
+      "unsupported_or_unlabelled": 33638,
+      "unmatched_or_unresolved": 116363,
+      "alerts": null
+    },
+    {
+      "start_utc_epoch_s": 1421927880,
+      "packets": 108639,
+      "captured_bytes": 59393532,
+      "reference_labelled": 71736,
+      "both_memberships": 0,
+      "common_exact_labelled": 0,
+      "unsupported_or_unlabelled": 36903,
+      "unmatched_or_unresolved": 108639,
+      "alerts": null
+    },
+    {
+      "start_utc_epoch_s": 1421927940,
+      "packets": 111380,
+      "captured_bytes": 51998132,
+      "reference_labelled": 69504,
+      "both_memberships": 0,
+      "common_exact_labelled": 0,
+      "unsupported_or_unlabelled": 41876,
+      "unmatched_or_unresolved": 111380,
+      "alerts": null
+    },
+    {
+      "start_utc_epoch_s": 1421928000,
+      "packets": 128051,
+      "captured_bytes": 70552925,
+      "reference_labelled": 88781,
+      "both_memberships": 0,
+      "common_exact_labelled": 0,
+      "unsupported_or_unlabelled": 39270,
+      "unmatched_or_unresolved": 128051,
+      "alerts": null
+    },
+    {
+      "start_utc_epoch_s": 1421928060,
+      "packets": 128877,
+      "captured_bytes": 71708370,
+      "reference_labelled": 88004,
+      "both_memberships": 0,
+      "common_exact_labelled": 0,
+      "unsupported_or_unlabelled": 40873,
+      "unmatched_or_unresolved": 128877,
+      "alerts": null
+    },
+    {
+      "start_utc_epoch_s": 1421928120,
+      "packets": 129582,
+      "captured_bytes": 68565966,
+      "reference_labelled": 86414,
+      "both_memberships": 0,
+      "common_exact_labelled": 0,
+      "unsupported_or_unlabelled": 43168,
+      "unmatched_or_unresolved": 129582,
+      "alerts": null
+    },
+    {
+      "start_utc_epoch_s": 1421928180,
+      "packets": 127053,
+      "captured_bytes": 70484493,
+      "reference_labelled": 80708,
+      "both_memberships": 0,
+      "common_exact_labelled": 0,
+      "unsupported_or_unlabelled": 46345,
+      "unmatched_or_unresolved": 127053,
+      "alerts": null
+    },
+    {
+      "start_utc_epoch_s": 1421928240,
+      "packets": 131907,
+      "captured_bytes": 71298255,
+      "reference_labelled": 89668,
+      "both_memberships": 0,
+      "common_exact_labelled": 0,
+      "unsupported_or_unlabelled": 42239,
+      "unmatched_or_unresolved": 131907,
+      "alerts": null
+    },
+    {
+      "start_utc_epoch_s": 1421928300,
+      "packets": 8595,
+      "captured_bytes": 4276536,
+      "reference_labelled": 6187,
+      "both_memberships": 0,
+      "common_exact_labelled": 0,
+      "unsupported_or_unlabelled": 2408,
+      "unmatched_or_unresolved": 8595,
+      "alerts": null
+    }
+  ],
+  "reference_rows": {
+    "flow_rows_in_time_range": 23649,
+    "ground_truth_rows_in_time_range": 1706
+  }
+}
