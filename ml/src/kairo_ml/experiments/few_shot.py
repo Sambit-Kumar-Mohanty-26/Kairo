@@ -24,6 +24,9 @@ def _ci95(vals: list[float]) -> float:
 def family_block_split(families, test_frac=0.30, purge_gap=50):
     """Diagnostic split for an ordered, class-clustered CSV without timestamps."""
     families = np.asarray(families)
+    benign = np.isin(np.char.lower(families.astype(str)), ["benign", "normal", "0", "false"])
+    if not benign.any() or benign.all():
+        raise ValueError("Within-family block diagnostics require benign and attack classes")
     pool, test = [], []
     for family in np.unique(families):
         ids = np.flatnonzero(families == family)
@@ -59,7 +62,7 @@ def run_few_shot_curve(
     probs, _ = _cascade_predict_proba(art, x_matrix)
     p_attack_base = np.clip(1.0 - probs[:, normal_idx], 1e-4, 1.0 - 1e-4)
 
-    # Chronological contiguous block split with purge gap (past 70% pool -> future 30% test)
+    # Row-position diagnostic. These CSVs have no timestamps.
     split_pt = int(n * (1.0 - test_frac))
     test_start = min(n - 1, split_pt + purge_gap)
     pool_idx = np.arange(0, split_pt)

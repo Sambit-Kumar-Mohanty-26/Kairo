@@ -1,4 +1,5 @@
 {
+  "_status": "LEGACY production-model metrics. Research results: ml/artifacts/experiments/research-v2/audit.json",
   "tag": "v1.0-cascade",
   "trainedAt": "2026-09-17",
   "dataset": "CICIDS2017 - 253,240 flows",

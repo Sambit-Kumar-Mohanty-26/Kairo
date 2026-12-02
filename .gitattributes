@@ -1,0 +1,4 @@
+# Published audit digests identify exact file bytes on every platform.
+ml/artifacts/experiments/research-*/**/*.json text eol=lf
+ml/artifacts/experiments/research-*/*.json text eol=lf
+ml/artifacts/experiments/research-*/*.csv text eol=lf

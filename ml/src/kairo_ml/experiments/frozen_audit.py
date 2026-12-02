@@ -9,7 +9,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from ..config import RAW
+from ..config import ARTIFACTS, RAW
 from ..data import clean
 from ..eval_cicids2018 import LABEL_MAP_2018, MAP_2018_TO_KAIRO, RESEARCH_ALIASES
 from sklearn.metrics import f1_score
@@ -208,6 +208,8 @@ def main(out):
     result["source_test_ids"] = "source-test-ids.json.gz"
     complete_manifest(result)
     (out/"audit.json").write_text(json.dumps(result, indent=2, allow_nan=False)+"\n", encoding="utf-8")
+    from .replay_report import update
+    update(out)
 
 
 if __name__ == "__main__":

@@ -277,21 +277,49 @@ Engine benchmarks executed on Windows 11 (18-core Intel64, Python 3.13.1, [`ml/a
 
 ### 🌐 Multi-Domain Benchmark Suite & Verifiable Artifacts
 
-The archived CSE-CIC-IDS2018 few-shot test contained only attacks and is invalid as detection evidence. The replacement uses within-family row blocks from a scaled CSV mirror. The UNSW comparison uses one fixed set of original row IDs for all methods. Both are diagnostic evaluations. The source-only research cascade, calibrated anomaly model, target adapters and target-only classifiers are stored separately by run version.
+**CICIDS2017 source holdout.** Both evaluations use the frozen source cascade, the same source-calibrated anomaly detector, and disjoint fit and test row IDs. Macro-F1 is the unweighted mean over true families present. FPR is the fraction of benign flows flagged.
 
-| Research-v2 test | Benign / attack | ML-only attack F1 | Hybrid attack F1 | Always-attack F1 |
-|---|---:|---:|---:|---:|
-| CSE-CIC-IDS2018, corrected aliases | 1,500 / 3,380 | 0.00% | 0.00% | 81.84% |
-| UNSW-NB15, same sampled tail for every method | 613 / 5,693 | 4.97% | 31.94% | 94.89% |
+| CICIDS2017 test | Benign / attack | ML macro-F1 | Full-input hybrid macro-F1 | ML FPR | Hybrid FPR |
+|---|---:|---:|---:|---:|---:|
+| Class-capped | 6,000 / 20,748 | 92.99% | 91.09% | 0.267% | 9.817% |
+| Uncapped | 760,262 / 87,691 | 87.24% | 71.45% | 0.167% | 7.872% |
 
-The hybrid uses the available flow record for rules and the source-calibrated anomaly fallback. Both target tables lack IP addresses, and UNSW also lacks destination port. The 2018 mirror scales the units used by physical rule thresholds. Every row links through the [audit manifest](ml/artifacts/experiments/research-v2/audit.json) to data hashes, class counts, coverage, test IDs and metric definitions. The [source fit manifest](ml/artifacts/experiments/research-v2/fit.json) identifies the fitted objects and exact source rows.
+The uncapped population contains the tails of all eight cleaned capture files after a 50-row gap. The balanced population caps each class per file and then globally at 6,000. The ML branch has all 30 selected features and rules have all nine inputs. The historical evaluation passed only the ML features to the rules, dropping `Fwd Packets/s`. Replaying that projection reproduces the historical hybrid macro-F1 of 92.60% balanced and 80.12% uncapped. Full-input hybrid FPR varies from 4.40% to 16.26% across files. The pooled FPR weights each file by its benign count. Data hashes, exact row IDs, family counts, coverage and metric definitions are in the [evaluation manifest](ml/artifacts/experiments/research-v2/audit.json) and [fit and calibration manifest](ml/artifacts/experiments/research-v2/fit.json).
+
+**Within-family block diagnostics.** The 2018 sample uses a separate split per family. UNSW samples within family and applies one split in pooled original row order. Neither target CSV has timestamps. Attack prevalence on the actual test IDs is 69.26% for 2018 and 90.28% for UNSW. The table reports seed means for the corrected adapter. Gain is attack F1 minus the always-attack control, in percentage points. Balanced accuracy averages attack recall and benign specificity.
+
+| Target | Labelled pool | Adapter attack F1 | Always-attack F1 | Gain (pp) | Balanced accuracy |
+|---|---:|---:|---:|---:|---:|
+| 2018 | 1% | 86.81% | 81.84% | +4.97 | 87.56% |
+| 2018 | 5% | 85.72% | 81.84% | +3.88 | 86.59% |
+| 2018 | 10% | 86.17% | 81.84% | +4.33 | 86.87% |
+| 2018 | 15% | 88.49% | 81.84% | +6.65 | 88.72% |
+| UNSW | 1% | 98.91% | 94.89% | +4.02 | 94.60% |
+| UNSW | 5% | 99.30% | 94.89% | +4.41 | 95.84% |
+| UNSW | 10% | 99.45% | 94.89% | +4.56 | 96.24% |
+| UNSW | 15% | 99.43% | 94.89% | +4.53 | 96.05% |
+
+At the 1% budget the 2018 adapter detected 17.86% of FTP brute-force flows, 99.40% of bots and 100% of both DDoS families. The UNSW adapter detected 97.25% of Generic attacks and correctly cleared 90.34% of benign flows. The [all-method results](ml/artifacts/experiments/research-v2/few-shot-summary.csv) include per-family recall and controls for each budget, including target-only learners and the legacy alias comparison. Per-seed metrics and fit IDs are in the linked run manifests inside the [audit](ml/artifacts/experiments/research-v2/audit.json).
+
+**2018 measurement limitation.** Zero-shot scores from the scaled mirror are invalid as evidence of raw-network transfer. The original attack-only test is also invalid as detection evidence. Restoring the eight aliases changed scores inside the binary gate but no classification decisions. On the repaired test the maximum attack probability rose from 0.00642 to 0.00880, below the 0.50 gate threshold. The following summaries compare measurements before the source model's scaler with values as stored in the mirror.
+
+| Mirror column | CICIDS2017 fit min / median / max | 2018 mirror min / median / max |
+|---|---:|---:|
+| `Pkt_Size_Avg` | 0 / 12.125 / 2,699 | 0 / 0 / 0.41507065 |
+| `Fwd_Seg_Size_Avg` | 0 / 7 / 5,940.8571 | 0 / 0 / 0.04220381 |
+| `Flow_IAT_Max` | -1 / 78,836 / 1.2e+08 | 0.13995378 / 0.13995378 / 0.14005348 |
+| `Bwd_IAT_Max` | 0 / 0 / 1.19e+08 | 0 / 0 / 0.85276306 |
+| `ACK_Flag_Cnt` | 0 / 0 / 1 | 0 / 0 / 1 |
+| `PSH_Flag_Cnt` | 0 / 0 / 1 | 0 / 0 / 1 |
+| `Fwd_PSH_Flags` | 0 / 0 / 1 | 0 / 0 / 1 |
+| `Down/Up_Ratio` | 0 / 1 / 8 | 0 / 0.0125 / 0.7625 |
 
 > **Note on Exploratory Datasets (ToN-IoT & NSL-KDD):**  
 > ToN-IoT and NSL-KDD (`KDDTest+`) were prototyped via standalone evaluation scripts (`ml/src/kairo_ml/eval_ton_iot.py` and `eval_nsl_kdd.py`) mapping disparate external schemas to Kairo's taxonomy. They serve as exploratory proof-of-concept scripts and are not part of Kairo's native 30-feature production artifact suite.
 
 #### Key Empirical Findings (Verified & Honest Trade-Offs):
-1. **Rule effects.** On the uncapped source tails, additional alerts from the frozen rules were false positives. On UNSW the volumetric rule recovered missed attacks. Per-file and per-rule counts are in the audit manifest.
-2. **Target labels.** The corrected adapter, target-only baselines and constant controls share the same test IDs. The [2018 adaptation runs](ml/artifacts/experiments/research-v2/2018-corrected/runs.json) and [UNSW adaptation runs](ml/artifacts/experiments/research-v2/unsw/runs.json) identify each model, seed and labelled fit sample.
+1. **Frozen-rule finding.** On the CICIDS2017 tails, the rules added 0 true positives and 58,578 false positives over ML-only (55,603 volumetric and 2,975 authentication-port alerts). On 2018, the port-sweep rule added 98 false positives and no true positives. Only the volumetric rule added true positives on UNSW (938 additional true positives, 4 additional false positives). UNSW lacks destination port and both target tables lack IPs. The 2018 rules also expect physical units.
+2. **Separate validation-only experiment, proposed.** Reserve a new labelled validation capture for comparing the current volumetric threshold with candidate thresholds at a prespecified false-alarm budget. Freeze the choice before evaluation on an untouched capture. Exclude all published test IDs from tuning.
 3. **Interactive Validation Lab:**
    The operator console includes a built-in **Dataset Inspector (`/dashboard/inspector`)** enabling security teams to drag-and-drop external network PCAPs/CSVs, visualize Kolmogorov-Smirnov feature drift, and benchmark detection performance.
 
@@ -299,10 +327,10 @@ The hybrid uses the available flow record for rules and the source-calibrated an
 
 ## 🧪 Testing & Quality Assurance
 
-Kairo maintains automated test suites across every layer of the architecture (**42 ML unit & integration tests passing**):
+Kairo maintains automated test suites across every layer of the architecture (**ML unit and integration tests**):
 
 ```bash
-# Test complete ML pipeline, short-circuiting, logit-adaptation & provenance (42/42 passing)
+# Test complete ML pipeline, short-circuiting, logit-adaptation & provenance
 python -m pytest ml/tests -q
 
 # Create a new version, then evaluate it using its saved source checkpoint
