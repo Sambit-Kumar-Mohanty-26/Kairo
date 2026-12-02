@@ -1,0 +1,87 @@
+{
+  "protocol_commit": "79e89848f9a047ab26a273d473630a67d1715c53",
+  "protocol_sha256": "a799d0cf7d0e3abc9ec498d4af5f8e65d97ffaf5490f70dee3ce551fddfe4c6a",
+  "revision_3_manifest_sha256": "6c004f7d4307089f1d413fdab529a1b9793312fda422a4bc374e44a9a45d824a",
+  "fit_manifest_sha256": "77de2e16db93f26aaf9973ac741f54a6a737bcf7589aaf539688a826927b2b57",
+  "artifact_hashes": {
+    "cascade.joblib": "099bf15fa52ba180c6f9dd05e8e9f0561079c37df0e645758c81b6a5cb96d2a5",
+    "anomaly.joblib": "65b62b2bafc1d27c3438f718fa3b64dfd005a167b7fdd223277f1e3c99f76374"
+  },
+  "anomaly_threshold": 0.8,
+  "agent_flow_sha256": "421dc0ebe0974460c21d7546dddfa6d1745939ce9268835a12488ad6a36882a0",
+  "analysis_code_sha256": "3d2754498de6cf0368a01cad493953d05e024756a0d8ef2f4bf76af2c58e5328",
+  "capture_sha256": "5f5c1b558d42e818f169b4035c7cf185a7c15da7718127927b316dd1189e2b61",
+  "shifted_reference_label_support": {
+    "flow_rows_in_time_range": 23686,
+    "ground_truth_rows_in_time_range": 1707,
+    "unknown_causes": {
+      "outside_supported_ipv4_tcp_udp": 587,
+      "no_published_flow_row": 512374,
+      "mixed_reference_families": 0,
+      "ground_truth_conflict": 0,
+      "missing_ground_truth_corroboration": 0
+    },
+    "eligible_packet_count": 1800093
+  },
+  "unit_counts": {
+    "excluded_membership_unresolved": 3520,
+    "no_common_label": 7994,
+    "Exploits": 327,
+    "DoS": 40,
+    "Generic": 43,
+    "Reconnaissance": 152,
+    "Benign": 13673,
+    "Shellcode": 21,
+    "Fuzzers": 631,
+    "Worms": 3,
+    "excluded_many_to_many": 2,
+    "Backdoor": 2,
+    "excluded_unmatched_NF": 88
+  },
+  "benign_packet_count": 1155662,
+  "benign_units": 13673,
+  "occupied_blocks": 16,
+  "pair_ledger_sha256": "59eab336a4f0fd15f31feecd1a2f8321de835c6eec5ceac355f3d3cb793bcbac",
+  "metrics": {
+    "disagreement": {
+      "count": 4,
+      "rate": 0.0002925473561032692,
+      "block_bootstrap_ci95": [
+        0.0,
+        0.0006618025028937065
+      ]
+    },
+    "cic_only": {
+      "count": 4,
+      "rate": 0.0002925473561032692,
+      "block_bootstrap_ci95": [
+        0.0,
+        0.0006618025028937065
+      ]
+    },
+    "nfstream_only": {
+      "count": 0,
+      "rate": 0.0,
+      "block_bootstrap_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "both": {
+      "count": 237,
+      "rate": 0.017333430849118703,
+      "block_bootstrap_ci95": [
+        0.007443393945050656,
+        0.031134095748532736
+      ]
+    },
+    "neither": {
+      "count": 13432,
+      "rate": 0.9823740217947781,
+      "block_bootstrap_ci95": [
+        0.9687288676778926,
+        0.992133420427304
+      ]
+    }
+  }
+}

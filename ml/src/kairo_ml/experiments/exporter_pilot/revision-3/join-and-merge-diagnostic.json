@@ -1,0 +1,1469 @@
+{
+  "unresolved_cic_total": 3490,
+  "unresolved_by_protocol": {
+    "6": {
+      "flows": 3458,
+      "packets": 149657,
+      "repeated_tuple_flows": 3444,
+      "packets_per_flow_30": 11,
+      "packets_per_flow_12": 158,
+      "packets_per_flow_14": 68,
+      "packets_per_flow_18": 108,
+      "packets_per_flow_134": 2,
+      "packets_per_flow_142": 2,
+      "packets_per_flow_34": 55,
+      "packets_per_flow_16": 444,
+      "packets_per_flow_54": 96,
+      "packets_per_flow_120": 2,
+      "packets_per_flow_132": 2,
+      "packets_per_flow_72": 1,
+      "packets_per_flow_118": 24,
+      "packets_per_flow_116": 60,
+      "packets_per_flow_2": 332,
+      "packets_per_flow_78": 2,
+      "packets_per_flow_122": 1,
+      "packets_per_flow_108": 2,
+      "packets_per_flow_10": 77,
+      "packets_per_flow_52": 665,
+      "packets_per_flow_488": 1,
+      "packets_per_flow_38": 23,
+      "packets_per_flow_56": 6,
+      "packets_per_flow_40": 19,
+      "packets_per_flow_36": 9,
+      "packets_per_flow_64": 4,
+      "packets_per_flow_66": 7,
+      "packets_per_flow_74": 3,
+      "packets_per_flow_32": 937,
+      "packets_per_flow_62": 3,
+      "packets_per_flow_776": 1,
+      "packets_per_flow_8": 3,
+      "packets_per_flow_20": 18,
+      "packets_per_flow_76": 3,
+      "packets_per_flow_144": 1,
+      "packets_per_flow_254": 1,
+      "packets_per_flow_48": 6,
+      "packets_per_flow_154": 2,
+      "packets_per_flow_950": 1,
+      "packets_per_flow_42": 7,
+      "packets_per_flow_94": 2,
+      "packets_per_flow_68": 13,
+      "packets_per_flow_7": 13,
+      "packets_per_flow_300": 1,
+      "packets_per_flow_92": 4,
+      "packets_per_flow_112": 1,
+      "packets_per_flow_98": 1,
+      "packets_per_flow_100": 1,
+      "packets_per_flow_24": 4,
+      "packets_per_flow_146": 1,
+      "packets_per_flow_334": 2,
+      "packets_per_flow_322": 1,
+      "packets_per_flow_276": 1,
+      "packets_per_flow_82": 2,
+      "packets_per_flow_370": 2,
+      "packets_per_flow_44": 2,
+      "packets_per_flow_12596": 1,
+      "packets_per_flow_28": 2,
+      "packets_per_flow_58": 4,
+      "packets_per_flow_26": 5,
+      "packets_per_flow_84": 3,
+      "packets_per_flow_180": 1,
+      "packets_per_flow_130": 1,
+      "packets_per_flow_177": 1,
+      "packets_per_flow_534": 1,
+      "packets_per_flow_178": 1,
+      "packets_per_flow_192": 2,
+      "packets_per_flow_1986": 1,
+      "packets_per_flow_110": 2,
+      "packets_per_flow_346": 1,
+      "packets_per_flow_278": 2,
+      "packets_per_flow_410": 1,
+      "packets_per_flow_17": 2,
+      "packets_per_flow_22": 18,
+      "packets_per_flow_46": 4,
+      "packets_per_flow_226": 1,
+      "packets_per_flow_148": 1,
+      "packets_per_flow_150": 1,
+      "packets_per_flow_282": 1,
+      "packets_per_flow_196": 2,
+      "packets_per_flow_428": 1,
+      "packets_per_flow_88": 2,
+      "packets_per_flow_558": 1,
+      "packets_per_flow_5796": 1,
+      "packets_per_flow_80": 3,
+      "packets_per_flow_70": 5,
+      "packets_per_flow_168": 1,
+      "packets_per_flow_626": 1,
+      "packets_per_flow_21": 1,
+      "packets_per_flow_348": 1,
+      "packets_per_flow_222": 1,
+      "packets_per_flow_1089": 1,
+      "packets_per_flow_50": 4,
+      "packets_per_flow_400": 1,
+      "packets_per_flow_60": 3,
+      "packets_per_flow_86": 1,
+      "packets_per_flow_188": 1,
+      "packets_per_flow_126": 3,
+      "packets_per_flow_124": 1,
+      "packets_per_flow_128": 1,
+      "packets_per_flow_65": 1,
+      "packets_per_flow_828": 1,
+      "packets_per_flow_292": 1,
+      "packets_per_flow_806": 1,
+      "packets_per_flow_4054": 1,
+      "packets_per_flow_272": 1,
+      "packets_per_flow_500": 1,
+      "packets_per_flow_314": 1,
+      "packets_per_flow_666": 1,
+      "packets_per_flow_456": 1,
+      "packets_per_flow_156": 1,
+      "packets_per_flow_5": 44,
+      "packets_per_flow_3": 92
+    },
+    "0": {
+      "flows": 24,
+      "packets": 266,
+      "repeated_tuple_flows": 16,
+      "packets_per_flow_12": 14,
+      "packets_per_flow_20": 2,
+      "packets_per_flow_2": 4,
+      "packets_per_flow_4": 1,
+      "packets_per_flow_9": 2,
+      "packets_per_flow_28": 1
+    },
+    "17": {
+      "flows": 8,
+      "packets": 67,
+      "repeated_tuple_flows": 8,
+      "packets_per_flow_9": 2,
+      "packets_per_flow_7": 1,
+      "packets_per_flow_11": 2,
+      "packets_per_flow_10": 1,
+      "packets_per_flow_8": 1,
+      "packets_per_flow_2": 1
+    }
+  },
+  "three_to_one": {
+    "total": 14196,
+    "protocol_6": 14196,
+    "exact_union_True": 14192,
+    "fin_pattern_(True, True, True)": 14196,
+    "nonfinal_max_ordinal_before_next_0": 14196,
+    "nonfinal_max_ordinal_before_next_1": 14196,
+    "exact_union_False": 4
+  },
+  "merge_samples": [
+    {
+      "component": 3,
+      "reference_label": "unknown_or_conflicting",
+      "exact_packet_union": true,
+      "protocol": 6,
+      "cic": [
+        {
+          "row": 3,
+          "packets": 13,
+          "timestamp_utc": "22/01/2015 11:50:16 AM",
+          "duration_us": 131350,
+          "flags": {
+            "FIN": 1,
+            "SYN": 4,
+            "RST": 0,
+            "PSH": 0,
+            "ACK": 11,
+            "URG": 0,
+            "ECE": 0,
+            "CWR": 0
+          }
+        },
+        {
+          "row": 4,
+          "packets": 2,
+          "timestamp_utc": "22/01/2015 11:50:16 AM",
+          "duration_us": 15667,
+          "flags": {
+            "FIN": 2,
+            "SYN": 0,
+            "RST": 0,
+            "PSH": 0,
+            "ACK": 2,
+            "URG": 0,
+            "ECE": 0,
+            "CWR": 0
+          }
+        },
+        {
+          "row": 46408,
+          "packets": 5,
+          "timestamp_utc": "22/01/2015 11:50:17 AM",
+          "duration_us": 28152,
+          "flags": {
+            "FIN": 1,
+            "SYN": 0,
+            "RST": 0,
+            "PSH": 0,
+            "ACK": 5,
+            "URG": 0,
+            "ECE": 0,
+            "CWR": 0
+          }
+        }
+      ],
+      "nf": {
+        "row": 65,
+        "packets": 20,
+        "duration_ms": 175,
+        "flags": {
+          "FIN": 4,
+          "SYN": 4,
+          "RST": 0,
+          "PSH": 0,
+          "ACK": 18,
+          "URG": 0,
+          "ECE": 0,
+          "CWR": 0
+        }
+      }
+    },
+    {
+      "component": 4,
+      "reference_label": "unknown_or_conflicting",
+      "exact_packet_union": true,
+      "protocol": 6,
+      "cic": [
+        {
+          "row": 5,
+          "packets": 9,
+          "timestamp_utc": "22/01/2015 11:50:17 AM",
+          "duration_us": 159899,
+          "flags": {
+            "FIN": 1,
+            "SYN": 4,
+            "RST": 0,
+            "PSH": 0,
+            "ACK": 7,
+            "URG": 0,
+            "ECE": 0,
+            "CWR": 0
+          }
+        },
+        {
+          "row": 6,
+          "packets": 2,
+          "timestamp_utc": "22/01/2015 11:50:17 AM",
+          "duration_us": 3152,
+          "flags": {
+            "FIN": 2,
+            "SYN": 0,
+            "RST": 0,
+            "PSH": 0,
+            "ACK": 2,
+            "URG": 0,
+            "ECE": 0,
+            "CWR": 0
+          }
+        },
+        {
+          "row": 47196,
+          "packets": 5,
+          "timestamp_utc": "22/01/2015 11:50:17 AM",
+          "duration_us": 27529,
+          "flags": {
+            "FIN": 1,
+            "SYN": 0,
+            "RST": 0,
+            "PSH": 0,
+            "ACK": 5,
+            "URG": 0,
+            "ECE": 0,
+            "CWR": 0
+          }
+        }
+      ],
+      "nf": {
+        "row": 83,
+        "packets": 16,
+        "duration_ms": 190,
+        "flags": {
+          "FIN": 4,
+          "SYN": 4,
+          "RST": 0,
+          "PSH": 0,
+          "ACK": 14,
+          "URG": 0,
+          "ECE": 0,
+          "CWR": 0
+        }
+      }
+    },
+    {
+      "component": 7217,
+      "reference_label": "unknown_or_conflicting",
+      "exact_packet_union": false,
+      "protocol": 6,
+      "cic": [
+        {
+          "row": 12790,
+          "packets": 11,
+          "timestamp_utc": "22/01/2015 11:56:32 AM",
+          "duration_us": 695057,
+          "flags": {
+            "FIN": 1,
+            "SYN": 4,
+            "RST": 0,
+            "PSH": 0,
+            "ACK": 9,
+            "URG": 0,
+            "ECE": 0,
+            "CWR": 0
+          }
+        },
+        {
+          "row": 12794,
+          "packets": 2,
+          "timestamp_utc": "22/01/2015 11:56:33 AM",
+          "duration_us": 31370,
+          "flags": {
+            "FIN": 2,
+            "SYN": 0,
+            "RST": 0,
+            "PSH": 0,
+            "ACK": 2,
+            "URG": 0,
+            "ECE": 0,
+            "CWR": 0
+          }
+        },
+        {
+          "row": 36907,
+          "packets": 5,
+          "timestamp_utc": "22/01/2015 11:57:05 AM",
+          "duration_us": 76388,
+          "flags": {
+            "FIN": 1,
+            "SYN": 0,
+            "RST": 0,
+            "PSH": 0,
+            "ACK": 5,
+            "URG": 0,
+            "ECE": 0,
+            "CWR": 0
+          }
+        }
+      ],
+      "nf": {
+        "row": 9303,
+        "packets": 36,
+        "duration_ms": 33326,
+        "flags": {
+          "FIN": 8,
+          "SYN": 8,
+          "RST": 0,
+          "PSH": 0,
+          "ACK": 32,
+          "URG": 0,
+          "ECE": 0,
+          "CWR": 0
+        }
+      }
+    },
+    {
+      "component": 9326,
+      "reference_label": "unknown_or_conflicting",
+      "exact_packet_union": false,
+      "protocol": 6,
+      "cic": [
+        {
+          "row": 16344,
+          "packets": 13,
+          "timestamp_utc": "22/01/2015 11:58:30 AM",
+          "duration_us": 680786,
+          "flags": {
+            "FIN": 1,
+            "SYN": 4,
+            "RST": 0,
+            "PSH": 0,
+            "ACK": 11,
+            "URG": 0,
+            "ECE": 0,
+            "CWR": 0
+          }
+        },
+        {
+          "row": 16355,
+          "packets": 2,
+          "timestamp_utc": "22/01/2015 11:58:31 AM",
+          "duration_us": 80544,
+          "flags": {
+            "FIN": 2,
+            "SYN": 0,
+            "RST": 0,
+            "PSH": 0,
+            "ACK": 2,
+            "URG": 0,
+            "ECE": 0,
+            "CWR": 0
+          }
+        },
+        {
+          "row": 26966,
+          "packets": 5,
+          "timestamp_utc": "22/01/2015 12:00:05 PM",
+          "duration_us": 111579,
+          "flags": {
+            "FIN": 1,
+            "SYN": 0,
+            "RST": 0,
+            "PSH": 0,
+            "ACK": 5,
+            "URG": 0,
+            "ECE": 0,
+            "CWR": 0
+          }
+        }
+      ],
+      "nf": {
+        "row": 11991,
+        "packets": 42,
+        "duration_ms": 94815,
+        "flags": {
+          "FIN": 8,
+          "SYN": 8,
+          "RST": 0,
+          "PSH": 0,
+          "ACK": 38,
+          "URG": 0,
+          "ECE": 0,
+          "CWR": 0
+        }
+      }
+    }
+  ],
+  "tuple_audit": {
+    "plus_one_recovered": {
+      "all_missing_packets": 529557,
+      "all_missing_tuples_with_any_recovery": 11443,
+      "top_50_missing_packets": 32350
+    },
+    "unique_missing_tuples": 11443,
+    "missing_by_protocol": {
+      "6": 516406,
+      "17": 13151
+    },
+    "top_50": [
+      {
+        "tuple": [
+          6,
+          "59.166.0.0",
+          63015,
+          "149.171.126.8",
+          80
+        ],
+        "missing_packets": 758,
+        "first_second": 1421927561,
+        "median_second": 1421927561,
+        "last_second": 1421927561,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.5",
+          60652,
+          "149.171.126.9",
+          80
+        ],
+        "missing_packets": 752,
+        "first_second": 1421928088,
+        "median_second": 1421928088,
+        "last_second": 1421928088,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.1",
+          63247,
+          "149.171.126.9",
+          80
+        ],
+        "missing_packets": 748,
+        "first_second": 1421927861,
+        "median_second": 1421927861,
+        "last_second": 1421927861,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.8",
+          41891,
+          "149.171.126.8",
+          80
+        ],
+        "missing_packets": 742,
+        "first_second": 1421928005,
+        "median_second": 1421928005,
+        "last_second": 1421928005,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.4",
+          26414,
+          "149.171.126.4",
+          80
+        ],
+        "missing_packets": 738,
+        "first_second": 1421927865,
+        "median_second": 1421927865,
+        "last_second": 1421927865,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.2",
+          43246,
+          "149.171.126.6",
+          80
+        ],
+        "missing_packets": 728,
+        "first_second": 1421927937,
+        "median_second": 1421927937,
+        "last_second": 1421927937,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.7",
+          13531,
+          "149.171.126.5",
+          80
+        ],
+        "missing_packets": 704,
+        "first_second": 1421928175,
+        "median_second": 1421928175,
+        "last_second": 1421928175,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.1",
+          26101,
+          "149.171.126.7",
+          80
+        ],
+        "missing_packets": 700,
+        "first_second": 1421928013,
+        "median_second": 1421928013,
+        "last_second": 1421928013,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.0",
+          6970,
+          "149.171.126.7",
+          80
+        ],
+        "missing_packets": 694,
+        "first_second": 1421927531,
+        "median_second": 1421927531,
+        "last_second": 1421927531,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.9",
+          51088,
+          "149.171.126.1",
+          80
+        ],
+        "missing_packets": 694,
+        "first_second": 1421927931,
+        "median_second": 1421927931,
+        "last_second": 1421927931,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.2",
+          7692,
+          "149.171.126.2",
+          80
+        ],
+        "missing_packets": 682,
+        "first_second": 1421927734,
+        "median_second": 1421927734,
+        "last_second": 1421927734,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.4",
+          49018,
+          "149.171.126.2",
+          6881
+        ],
+        "missing_packets": 672,
+        "first_second": 1421927774,
+        "median_second": 1421927774,
+        "last_second": 1421927774,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.2",
+          47147,
+          "149.171.126.1",
+          6881
+        ],
+        "missing_packets": 666,
+        "first_second": 1421927675,
+        "median_second": 1421927675,
+        "last_second": 1421927675,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.5",
+          17904,
+          "149.171.126.9",
+          6881
+        ],
+        "missing_packets": 666,
+        "first_second": 1421927857,
+        "median_second": 1421927857,
+        "last_second": 1421927857,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.7",
+          42540,
+          "149.171.126.3",
+          6881
+        ],
+        "missing_packets": 666,
+        "first_second": 1421927849,
+        "median_second": 1421927849,
+        "last_second": 1421927849,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.6",
+          50646,
+          "149.171.126.8",
+          6881
+        ],
+        "missing_packets": 664,
+        "first_second": 1421927854,
+        "median_second": 1421927854,
+        "last_second": 1421927854,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.7",
+          9838,
+          "149.171.126.4",
+          6881
+        ],
+        "missing_packets": 664,
+        "first_second": 1421927608,
+        "median_second": 1421927608,
+        "last_second": 1421927608,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.3",
+          3606,
+          "149.171.126.6",
+          6881
+        ],
+        "missing_packets": 662,
+        "first_second": 1421927763,
+        "median_second": 1421927763,
+        "last_second": 1421927763,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.1",
+          50056,
+          "149.171.126.4",
+          6881
+        ],
+        "missing_packets": 660,
+        "first_second": 1421927752,
+        "median_second": 1421927752,
+        "last_second": 1421927752,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.4",
+          37053,
+          "149.171.126.6",
+          6881
+        ],
+        "missing_packets": 660,
+        "first_second": 1421927888,
+        "median_second": 1421927888,
+        "last_second": 1421927888,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.5",
+          24606,
+          "149.171.126.7",
+          6881
+        ],
+        "missing_packets": 658,
+        "first_second": 1421927541,
+        "median_second": 1421927541,
+        "last_second": 1421927541,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.0",
+          50030,
+          "149.171.126.0",
+          6881
+        ],
+        "missing_packets": 656,
+        "first_second": 1421927807,
+        "median_second": 1421927807,
+        "last_second": 1421927807,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.4",
+          62782,
+          "149.171.126.8",
+          80
+        ],
+        "missing_packets": 646,
+        "first_second": 1421927623,
+        "median_second": 1421927623,
+        "last_second": 1421927623,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            13
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.5",
+          25737,
+          "149.171.126.9",
+          80
+        ],
+        "missing_packets": 630,
+        "first_second": 1421927799,
+        "median_second": 1421927799,
+        "last_second": 1421927799,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            19
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.0",
+          10066,
+          "149.171.126.7",
+          6881
+        ],
+        "missing_packets": 626,
+        "first_second": 1421927875,
+        "median_second": 1421927875,
+        "last_second": 1421927875,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.6",
+          53611,
+          "149.171.126.3",
+          80
+        ],
+        "missing_packets": 620,
+        "first_second": 1421928026,
+        "median_second": 1421928026,
+        "last_second": 1421928026,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.3",
+          48358,
+          "149.171.126.6",
+          6881
+        ],
+        "missing_packets": 616,
+        "first_second": 1421928255,
+        "median_second": 1421928255,
+        "last_second": 1421928255,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.3",
+          24279,
+          "149.171.126.9",
+          6881
+        ],
+        "missing_packets": 614,
+        "first_second": 1421928267,
+        "median_second": 1421928267,
+        "last_second": 1421928267,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.0",
+          50777,
+          "149.171.126.1",
+          6881
+        ],
+        "missing_packets": 612,
+        "first_second": 1421927982,
+        "median_second": 1421927982,
+        "last_second": 1421927982,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.0",
+          18165,
+          "149.171.126.8",
+          6881
+        ],
+        "missing_packets": 610,
+        "first_second": 1421927976,
+        "median_second": 1421927976,
+        "last_second": 1421927976,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.2",
+          15305,
+          "149.171.126.4",
+          6881
+        ],
+        "missing_packets": 610,
+        "first_second": 1421928166,
+        "median_second": 1421928166,
+        "last_second": 1421928166,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.4",
+          29884,
+          "149.171.126.4",
+          6881
+        ],
+        "missing_packets": 610,
+        "first_second": 1421928037,
+        "median_second": 1421928037,
+        "last_second": 1421928037,
+        "reference_rows": 2,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ],
+          [
+            2304939,
+            2304944
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.6",
+          15742,
+          "149.171.126.8",
+          6881
+        ],
+        "missing_packets": 610,
+        "first_second": 1421927963,
+        "median_second": 1421927963,
+        "last_second": 1421927963,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.9",
+          34365,
+          "149.171.126.9",
+          6881
+        ],
+        "missing_packets": 610,
+        "first_second": 1421928155,
+        "median_second": 1421928155,
+        "last_second": 1421928155,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.9",
+          52549,
+          "149.171.126.9",
+          6881
+        ],
+        "missing_packets": 610,
+        "first_second": 1421928092,
+        "median_second": 1421928092,
+        "last_second": 1421928092,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.1",
+          4473,
+          "149.171.126.5",
+          6881
+        ],
+        "missing_packets": 608,
+        "first_second": 1421928138,
+        "median_second": 1421928138,
+        "last_second": 1421928138,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.3",
+          12129,
+          "149.171.126.0",
+          6881
+        ],
+        "missing_packets": 608,
+        "first_second": 1421928228,
+        "median_second": 1421928228,
+        "last_second": 1421928228,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.3",
+          30405,
+          "149.171.126.0",
+          6881
+        ],
+        "missing_packets": 608,
+        "first_second": 1421927920,
+        "median_second": 1421927920,
+        "last_second": 1421927920,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.5",
+          10530,
+          "149.171.126.2",
+          6881
+        ],
+        "missing_packets": 608,
+        "first_second": 1421927961,
+        "median_second": 1421927961,
+        "last_second": 1421927961,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.8",
+          11980,
+          "149.171.126.9",
+          6881
+        ],
+        "missing_packets": 608,
+        "first_second": 1421927992,
+        "median_second": 1421927992,
+        "last_second": 1421927992,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.9",
+          47277,
+          "149.171.126.9",
+          6881
+        ],
+        "missing_packets": 608,
+        "first_second": 1421928103,
+        "median_second": 1421928103,
+        "last_second": 1421928103,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.0",
+          36321,
+          "149.171.126.5",
+          6881
+        ],
+        "missing_packets": 606,
+        "first_second": 1421928135,
+        "median_second": 1421928135,
+        "last_second": 1421928135,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.2",
+          50490,
+          "149.171.126.8",
+          6881
+        ],
+        "missing_packets": 606,
+        "first_second": 1421927898,
+        "median_second": 1421927898,
+        "last_second": 1421927898,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.2",
+          59655,
+          "149.171.126.7",
+          6881
+        ],
+        "missing_packets": 606,
+        "first_second": 1421928298,
+        "median_second": 1421928298,
+        "last_second": 1421928298,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.7",
+          42487,
+          "149.171.126.7",
+          6881
+        ],
+        "missing_packets": 606,
+        "first_second": 1421928202,
+        "median_second": 1421928202,
+        "last_second": 1421928202,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.9",
+          39000,
+          "149.171.126.7",
+          6881
+        ],
+        "missing_packets": 606,
+        "first_second": 1421928054,
+        "median_second": 1421928054,
+        "last_second": 1421928054,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.9",
+          46278,
+          "149.171.126.1",
+          6881
+        ],
+        "missing_packets": 606,
+        "first_second": 1421928218,
+        "median_second": 1421928218,
+        "last_second": 1421928218,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.6",
+          1988,
+          "149.171.126.3",
+          6881
+        ],
+        "missing_packets": 604,
+        "first_second": 1421928265,
+        "median_second": 1421928265,
+        "last_second": 1421928265,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.9",
+          13241,
+          "149.171.126.4",
+          6881
+        ],
+        "missing_packets": 604,
+        "first_second": 1421928111,
+        "median_second": 1421928111,
+        "last_second": 1421928111,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "tuple": [
+          6,
+          "59.166.0.3",
+          23257,
+          "149.171.126.7",
+          6881
+        ],
+        "missing_packets": 600,
+        "first_second": 1421928053,
+        "median_second": 1421928053,
+        "last_second": 1421928053,
+        "reference_rows": 1,
+        "median_shift_ranges_s": [
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    ],
+    "top_50_missing_packets": 32350,
+    "tuples_found": 50,
+    "best_common_offset_tuple_support": 50,
+    "best_offset_ranges_s": [
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "revision_3_manifest_sha256": "6c004f7d4307089f1d413fdab529a1b9793312fda422a4bc374e44a9a45d824a",
+  "decision_scope": "Diagnostics only. No inference, threshold changes or revision 4 execution."
+}
