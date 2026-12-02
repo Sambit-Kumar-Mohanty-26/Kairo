@@ -1,0 +1,19 @@
+{
+  "experiment": "richer-adapter-v2",
+  "scope": "Exploratory development benchmark on two previously inspected research-v2 row-block diagnostics. The scaled 2018 mirror cannot establish raw-network transfer. Neither target table has timestamps.",
+  "integrity": "Replay the hash chain, ordered split IDs and per-cell ordered fit IDs. Refit historical adapter and require identical confusion counts before scoring any new arm.",
+  "budgets": [1,5,10,15],
+  "seeds": [42,43,44,45,46],
+  "selection": "Single stratified 75/25 held-out subset of each labelled draw with seed+1000. Rank candidates by validation attack F1 at 0.5, breaking ties by declared order. For D and tuned XGB separately tune threshold 0.05 to 0.95 by 0.025 on chosen candidate's validation predictions (ties nearest 0.5 then smaller threshold). Refit chosen model on the full draw. If an inner validation class has fewer than four examples, or stratification is impossible, use each grid's declared default, D residual trees, and threshold 0.5.",
+  "grids": {
+    "tree": [[1,20],[1,50],[2,20],[2,50],[3,20],[3,50]],
+    "leaf": [1,10],
+    "spline": [1,10],
+    "tuned_target_xgb": [[1,20],[1,50],[2,20],[2,50],[3,20],[3,50],[3,100],[4,50],[4,100],[5,100]]
+  },
+  "defaults": {"tree":[2,20],"leaf":10,"spline":10,"tuned_target_xgb":[4,100]},
+  "arms": "Historical A, shallow residual XGB B and zero-margin B0, leaf ridge C and no-leaf C0 (both retain source margin), spline S and no-source S0. D selects B/C/S from ten candidates and tunes its threshold. Tuned target XGB sees ten candidates and the same threshold grid. Fixed target LR/RF/XGB retain historical hyperparameters. Record always attack/benign and frozen gate controls.",
+  "objective": "Sum logistic loss plus stated L2 penalties. B fits a nonnegative calibrator first, then puts its calibrated logit in base_margin at fit/predict. C/C0/S optimize intercept and nonnegative source slope jointly with residual coefficients, penalizing slope deviation from 1 with weight 1. S0 drops source slope. Use 200 iterations for residual linear optimization. Splines use clipped range, normalized hinge basis and a fit-only ranking by absolute point-biserial correlation over nonconstant continuous inputs. Exclude destination port and count/flag/window fields.",
+  "metrics": "Attack F1 primary; balanced accuracy, FPR, family detection or benign specificity, confusion counts, always-attack gain, timing, selected config, leaf coverage secondary. Paired D vs fixed/tuned XGB, B vs B0, C vs C0, S vs S0. Nominal 95% t-interval across the five repeated labelled draws on the same test rows; descriptive only, overlapping draws and fixed test prevent network-level inference. Label intervals wholly above/below zero beats/loses; otherwise inconclusive.",
+  "limits": "45-minute runtime budget; checkpoint completed cells. No changes based on test performance. No Git commit. The model weights, adapter service and research-v2 stay read-only."
+}
