@@ -1,0 +1,168 @@
+{
+  "pilot": "UNSW-NB15 paired-exporter feasibility, revision 3",
+  "parent_manifest_sha256": "c140c2eb37c94bd06d30027dfe1452def40371879e4f7640e71425134d13b321",
+  "status": "predeclared_before_revision_3_export_or_label_audit",
+  "capture": {
+    "publisher_page": "https://research.unsw.edu.au/projects/unsw-nb15-dataset",
+    "download_entry": "https://unsw-my.sharepoint.com/:f:/g/personal/z5025758_ad_unsw_edu_au/EnuQZZn3XuNBjgfcUu4DIVMBLCHyoLHqOswirpOQifr1ag?e=gKWkLS",
+    "archive_path": "pcap files/pcaps 22-1-2015/1.pcap",
+    "selection": "First numerically indexed chunk of the January collection, selected before scoring. January chosen for the smaller chunk size.",
+    "input_sha256": "5f5c1b558d42e818f169b4035c7cf185a7c15da7718127927b316dd1189e2b61",
+    "reference_labels": [
+      "CSV Files/NUSW-NB15_GT.csv",
+      "CSV Files/UNSW-NB15_1.csv",
+      "CSV Files/UNSW-NB15_2.csv",
+      "CSV Files/UNSW-NB15_3.csv",
+      "CSV Files/UNSW-NB15_4.csv"
+    ],
+    "selection_scope": "Check label support in this capture. Do not cherry-pick chunks based on detector output.",
+    "bytes": 1000000847,
+    "captured_packets": 1800680,
+    "inputs": [
+      {
+        "archive_path": "CSV Files/NUSW-NB15_features.csv",
+        "bytes": 4044,
+        "sha256": "c55f19cceebb6360dc50f44f8a5f246ccefbcf8a6c604ac1ad46e643869cafce"
+      },
+      {
+        "archive_path": "CSV Files/UNSW-NB15_LIST_EVENTS.csv",
+        "bytes": 4639,
+        "sha256": "5b40f8128e2c87e691157c76debde04c328b0eb66bab97f1e7e17625f84497f2"
+      },
+      {
+        "archive_path": "CSV Files/NUSW-NB15_GT.csv",
+        "bytes": 86426111,
+        "sha256": "6d27542cb6457db599e0a78274ac141fec0296531f00ac5569551a276c5ab1a8"
+      },
+      {
+        "archive_path": "CSV Files/UNSW-NB15_1.csv",
+        "bytes": 168979718,
+        "sha256": "7d851bbeabd27894ce39c8e78835c73341fc946652fb7743b9eff193b55eb511"
+      },
+      {
+        "archive_path": "CSV Files/UNSW-NB15_2.csv",
+        "bytes": 165221021,
+        "sha256": "6130ad02873cc6069ae695cf2844f2e8c2e9a9a1b7532dd82ab8f202757cacf8"
+      },
+      {
+        "archive_path": "CSV Files/UNSW-NB15_3.csv",
+        "bytes": 154588103,
+        "sha256": "ae990a96c3dfcd425ce2801aadb1727a34d5e0ae6d8215dbcdae60dedfaef640"
+      },
+      {
+        "archive_path": "CSV Files/UNSW-NB15_4.csv",
+        "bytes": 97588754,
+        "sha256": "cdf563692d51d405541dd659ddcdad9fa01f001f05fe9fc4b67f00ca12fbc96a"
+      }
+    ],
+    "hash_provenance": "Local SHA-256 independently reread; lengths verified against authenticated-by-TLS publisher listing. Publisher SHA-256 unavailable.",
+    "reference_support": {
+      "capture_min_epoch_us": 1421927376907079,
+      "capture_max_epoch_us": 1421928304502277,
+      "packets_by_reference_label": {
+        "unknown_or_conflicting": 530144,
+        "Reconnaissance": 1826,
+        "Benign": 1191624,
+        "Exploits": 41962,
+        "DoS": 16650,
+        "Generic": 3042,
+        "Shellcode": 250,
+        "Fuzzers": 14814,
+        "Worms": 328,
+        "Backdoor": 40
+      },
+      "flow_rows_in_time_range": 23649,
+      "ground_truth_rows_in_time_range": 1706,
+      "label_rule": "UTC epoch second, bidirectional IPv4 TCP/UDP endpoints and ports. Include both labelled-flow endpoints in the closed integer-second interval. Benign requires explicit flow label 0 and no conflicting GT event. Attack requires agreement between a unique flow family and a unique GT family. Ambiguous/unsupported remains unknown."
+    },
+    "linktype": {
+      "number": 113,
+      "name": "Linux cooked capture v1"
+    }
+  },
+  "exporters_planned": {
+    "cicflowmeter": {
+      "upstream": "https://github.com/ahlashkari/CICFlowMeter",
+      "commit": "98a5ebad0df579cc8b43eedd3421b3ae87699901",
+      "entry_point": "cic.cs.unb.ca.ifm.Cmd",
+      "arguments": [
+        "<verified input PCAP>",
+        "<isolated empty output directory>"
+      ],
+      "bidirectional": true,
+      "flow_timeout_us": 120000000,
+      "activity_timeout_us": 5000000,
+      "read_ipv4": true,
+      "read_ipv6": false,
+      "other_behavior": "Unmodified pinned CICFlowMeter CLI; UNSW published Argus/Bro-derived labels and flows are independent references. Activity timeout controls activity statistics.",
+      "binary_sha256": "2ca527958f9b697e3f5e1bb89597098d10df3869b54aba25f9ee96d448e0bcf2",
+      "source_archive_sha256": "5dc82b6a6b42b97f8c46d1fb12ff8bc68eb6bd5d0c45cfb633fbd6572c9036a3",
+      "runtime": "Oracle Java 23.0.1, javac --release 8; UTC en_US; -Xmx3g",
+      "jars": {
+        "commons-io-2.5.jar": "a10418348d234968600ccb1d988efcbbd08716e1d96936ccc1880e7d22513474",
+        "commons-lang3-3.6.jar": "89c27f03fff18d0b06e7afd7ef25e209766df95b6c1269d6c3ebbdea48d5f284",
+        "commons-math3-3.5.jar": "dcf9768726b82e8d7b8a928447b08bca7cfe2773d5120a63a41ec224207c1a29",
+        "guava-23.6-jre.jar": "7d48e30849cb452629c53c41776f96db201145147bb71ac2c94e7345675faff7",
+        "jfreechart-1.5.0.jar": "ae3788e0977723ed6769d3569c6f2003df8735eca6fc108c67ad10a62a15bc5e",
+        "jnetpcap.jar": "eb01353d0d2b01fc531789eb7310b03392ec1eda119940d82de82302d8f5f9aa",
+        "pilot-cli.jar": "2ca527958f9b697e3f5e1bb89597098d10df3869b54aba25f9ee96d448e0bcf2",
+        "slf4j-api-1.7.25.jar": "18c4a0095d5c1da6b817592e767bb23d29dd2f560ad74df75ff3961dbde25b79",
+        "slf4j-simple-1.7.25.jar": "0966e86fffa5be52d3d9e7b89dd674d98a03eed0a454fbaf7c1bd9493bd9d874",
+        "tika-core-1.17.jar": "77c0a63d7693dc968553f92ef061469979b04d458bb11996d7738c45c5f66b5c",
+        "weka-stable-3.6.14.jar": "3d5655755da257ab93f6254f887129da23d8068ec1efda7d6b9da9ee84af4e2a"
+      },
+      "native_sha256": {
+        "jnetpcap-pcap100.dll": "a48a3892c4a7bedb7e85a8fd01a060cee198ac7ac8795a603df0a7172e95bedc",
+        "jnetpcap.dll": "4288ee5676042e0cf7183af37b843fc3323c8a02d3b46bc9ce62a9ceceaf294a",
+        "wpcap.dll": "35aab6caaaf1720a4d888ae0de9e2a8e19604f3ea0e4dd882c3eeae4f39af117"
+      }
+    },
+    "nfstream": {
+      "upstream": "https://pypi.org/project/nfstream/6.5.3/",
+      "version": "6.5.3",
+      "constructor": {
+        "source": "<same verified input PCAP>",
+        "decode_tunnels": false,
+        "bpf_filter": null,
+        "promiscuous_mode": false,
+        "snapshot_length": 65535,
+        "idle_timeout": 120,
+        "active_timeout": 120,
+        "accounting_mode": 3,
+        "udps": null,
+        "n_dissections": 0,
+        "statistical_analysis": true,
+        "splt_analysis": 0,
+        "n_meters": 1,
+        "max_nflows": 0,
+        "performance_report": 0,
+        "system_visibility_mode": 0,
+        "system_visibility_poll_ms": 100,
+        "system_visibility_extension_port": 28314
+      },
+      "reason": "Offline flow statistics, transport payload byte accounting and a 120-second active lifetime. Keep exporter-specific termination semantics. Preserve every record and account for unsupported traffic.",
+      "wheel_sha256": "7ebedf7d3e92a0ce3877acab88ed347728a5475a3b475e0287126b6058a3a1d9",
+      "wheel": "nfstream-6.5.3-cp311-cp311-win_amd64.whl",
+      "python": "CPython 3.11.9 embedded win_amd64"
+    }
+  },
+  "predeclared_protocol": {
+    "packet_id": "Capture SHA-256 plus original zero-based packet ordinal. Keep all captured packets in the coverage ledger, including unsupported protocols and truncated frames.",
+    "matching": "Build candidates by unordered endpoint pair including both ports, transport protocol, capture time and observed timestamp precision. Resolve using original packet ordinals in capture order, direction, counts and boundaries. If multiple assignments satisfy an export, mark membership ambiguous. Time overlap alone cannot certify an exact match.",
+    "components": "Connected components over confirmed shared packet ordinals. Report CIC:NF cardinalities 1:1, 1:many, many:1, many:many and unmatched on each side. A 1:1 component enters the primary endpoint only when the complete packet sets agree. Report ambiguous membership separately.",
+    "labels": "Use the same exporter-independent packet labels for both sides. Intersect independently sourced reference endpoints, transport and event time. Treat unresolved, conflicting, mixed-family and boundary-straddling labels as ambiguous. Time inside an attack interval alone does not identify an attack; silence in the schedule does not establish benign traffic.",
+    "class_denominators": "Publish counts by reference class (benign, each attack family, ambiguous/unknown), capture packets, captured bytes and each exporter's emitted flow count. Keep excluded, unassigned, non-IP and multi-assigned packets visible; never count an ordinal twice in coverage.",
+    "window_check": "Use consecutive 60-second UTC epoch-aligned half-open bins from the first to last capture timestamp, including empty bins. Attribute packets/bytes by original timestamp; join flow decisions back to their packets. Report labelled, unmatched and unscorable counts, and paired alerted-packet fractions per bin separately from the exact-flow endpoint.",
+    "feasibility_gate": "Require common unambiguous labels on at least 90% of emitted flows in each exporter and at least 90% of all capture packets. Require at least 80% exact packet-set 1:1 coverage of reference-labelled packets within benign and each documented attack family and at least 100 exact scorable flow pairs per such class. If a class denominator is unknown or empty, the gate is unevaluable. Stop before detector inference on failure.",
+    "feature_gate": "Verify the saved research model and anomaly artifacts against fit.json before loading. Require all 30 frozen fields with documented direction, units, byte accounting and flag semantics on both sides. Retain true observed zeros. Missing fields, unrecoverable precision or synthetic defaults require an explicit compatibility assessment; do not score an incomplete mapping. Document ties/reversals and the feature sourcing on each side.",
+    "primary": "Binary alert disagreement (ML predicts non-Normal, or saved anomaly fallback exceeds the frozen threshold on ML-Normal) divided by exact scorable 1:1 pairs carrying the same independent label. No rule, intelligence or adapter stage. Also record each stage, attack-family prediction and correctness against shared truth. Directional changes in errors distinguish detection loss from disagreement.",
+    "decision": "Meaningful = at least 5 percentage points of paired binary alert disagreement. Support on this capture only if the lower bound of a two-sided 95% interval exceeds 5%. Stop the direction for this detector on this capture if its upper bound is below 5%. Otherwise inconclusive. Bootstrap contiguous occupied 5-minute capture blocks, 2000 resamples, seed 42; with fewer than 10 nonempty blocks report descriptive estimates only. Preserve per-family and protocol counts. This single target-capture pilot cannot estimate the fraction of a new-network loss.",
+    "features_summary": "On exactly paired rows publish median absolute paired differences in original units and rank by median absolute differences divided by the frozen source training scale; keep zero-variance fields separate.",
+    "revision_3_denominator": {
+      "trigger": "If strictly more than half of original unknown packets have no matching published flow row or are outside the supported IPv4 TCP/UDP packet set, use the labelable IPv4 TCP/UDP denominator for the 90% paired common packet label gate. Otherwise retain the whole-capture denominator.",
+      "labelable_denominator": "Count all capture ordinals with a definitive independent reference label before either exporter is consulted. Numerator counts those ordinals in flows with the same definitive label in both exporters. Keep whole-capture counts as diagnostics.",
+      "unchanged_gates": "90% common flow-level label coverage in each exporter, 80% exact 1:1 labelled packet coverage and at least 100 exact scorable pairs per supported class, and the feature compatibility gate.",
+      "precedence": "Partition unknown ordinals once into outside supported IPv4 TCP/UDP, eligible without a published flow row, mixed reference families in either source, then remaining ground-truth disagreement or absent corroboration. Report the latter two separately under ground-truth."
+    }
+  }
+}

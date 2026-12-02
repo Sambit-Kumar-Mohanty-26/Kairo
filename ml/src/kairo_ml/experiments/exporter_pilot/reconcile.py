@@ -69,7 +69,7 @@ def packet_index(path):
     return times,np.asarray(sizes),np.frombuffer(directions,dtype=np.uint8),groups
 
 
-def labels_for(times, groups):
+def labels_for(times, groups, include_unknown_causes=False):
     # Published labels are second-resolution intervals. Use both sources for attacks.
     names=["Benign","Analysis","Backdoor","DoS","Exploits","Fuzzers","Generic","Reconnaissance","Shellcode","Worms"]
     bits={s.lower():1<<i for i,s in enumerate(names)}
@@ -109,6 +109,26 @@ def labels_for(times, groups):
     for i,name in enumerate(names):
         m=1<<i
         codes[(flow==m)&(gt==(0 if i==0 else m))]=i+1
+    if include_unknown_causes:
+        eligible = np.zeros(len(times), dtype=bool)
+        for ordinals in groups.values():
+            eligible[ordinals] = True
+        unknown = codes == 0
+        multiple = ((flow & (flow - 1)) != 0) | ((gt & (gt - 1)) != 0)
+        outside = unknown & ~eligible
+        no_flow = unknown & eligible & (flow == 0)
+        mixed = unknown & eligible & (flow != 0) & multiple
+        remaining = unknown & ~(outside | no_flow | mixed)
+        causes = {
+            "outside_supported_ipv4_tcp_udp": int(outside.sum()),
+            "no_published_flow_row": int(no_flow.sum()),
+            "mixed_reference_families": int(mixed.sum()),
+            "ground_truth_conflict": int((remaining & (gt != 0)).sum()),
+            "missing_ground_truth_corroboration": int((remaining & (gt == 0)).sum()),
+        }
+        assert sum(causes.values()) == int(unknown.sum())
+        support["unknown_causes"] = causes
+        support["eligible_packet_count"] = int(eligible.sum())
     return codes,[UNKNOWN]+names,dict(support)
 
 
@@ -169,8 +189,8 @@ def assign(path, kind, times, dirs, groups):
         else:flows[i]=None
     return flows,owners,Counter(status)
 
-def summarize(times,sizes,codes,names,groups,dirs,inventory_support):
-    c,co,cs=assign(next(OUT.glob("*Flow.csv")),"CIC",times,dirs,groups)
+def summarize(times,sizes,codes,names,groups,dirs,inventory_support, cic_path=None, report_dir=HERE):
+    c,co,cs=assign(cic_path or next(OUT.glob("*Flow.csv")),"CIC",times,dirs,groups)
     n,no,ns=assign(OUT/"nfstream.csv","NF",times,dirs,groups)
     total=len(c)+len(n)
     parent=list(range(total))
@@ -195,9 +215,11 @@ def summarize(times,sizes,codes,names,groups,dirs,inventory_support):
             class_counts[engine][label(v)]+=1
             components[root(offset+i)][side].append(i)
     coverage=defaultdict(Counter)
+    common_flows = Counter()
+    common_packets = np.zeros(len(times), dtype=bool)
     packet_exact=np.zeros(len(times),dtype=bool)
     paired=Counter()
-    with gzip.open(HERE/"packet-groups.csv.gz","wt",encoding="ascii",newline="") as f:
+    with gzip.open(report_dir/"packet-groups.csv.gz","wt",encoding="ascii",newline="") as f:
         writer=csv.writer(f)
         writer.writerow(["component","relationship","common_label","cic_rows","nf_rows","cic_packet_ordinals_per_row","nf_packet_ordinals_per_row","feature_changes","prediction_flip"])
         for ident,(ci,ni) in enumerate(components.values()):
@@ -214,6 +236,11 @@ def summarize(times,sizes,codes,names,groups,dirs,inventory_support):
             classes={label(v) for v in cv+nv}
             cls=classes.pop() if len(classes)==1 else UNKNOWN
             coverage[cls][relation]+=1
+            if cls != UNKNOWN and cv and nv:
+                shared = np.intersect1d(np.concatenate(cv), np.concatenate(nv), assume_unique=True)
+                common_packets[shared] = True
+                common_flows["CIC"] += sum(np.isin(v, shared).all() for v in cv)
+                common_flows["NF"] += sum(np.isin(v, shared).all() for v in nv)
             if relation=="exact_1_to_1" and cls!=UNKNOWN:
                 packet_exact[cv[0]]=True
                 paired[cls]+=1
@@ -233,7 +260,12 @@ def summarize(times,sizes,codes,names,groups,dirs,inventory_support):
             reference_labelled=int((m&(codes!=0)).sum()),both_memberships=int((both&m).sum()),
             common_exact_labelled=int((m&packet_exact).sum()),unsupported_or_unlabelled=int((m&(codes==0)).sum()),
             unmatched_or_unresolved=int((m&~both).sum()),alerts=None))
-    return dict(cic_rows=len(c),nf_rows=len(n),membership_status={"CIC":cs,"NF":ns},
+    common_flows = {k:int(common_flows[k]) for k in ("CIC","NF")}
+    return dict(common_labelled_packets=int(common_packets.sum()), common_labelled_flows=common_flows,
+                packet_accounting={"CIC": int((co>=0).sum()), "NF": int((no>=0).sum()),
+                                   "both":int(both.sum()), "neither":int(((co<0)&(no<0)).sum()),
+                                   "CIC_only":int(((co>=0)&(no<0)).sum()), "NF_only":int(((co<0)&(no>=0)).sum())},
+                cic_rows=len(c),nf_rows=len(n),membership_status={"CIC":cs,"NF":ns},
                 flow_labels=class_counts, component_counts=coverage,reference_packets=counts,
                 capture_common_labelled_packet_fraction=float((both&(codes!=0)).mean()),
                 coverage_definition="Common-labelled packets here are an upper bound: both memberships reconstructed and packet independently labelled. Flow-level and exact gates can only reduce coverage.",

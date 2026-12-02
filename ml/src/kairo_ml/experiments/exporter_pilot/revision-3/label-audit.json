@@ -1,0 +1,17 @@
+{
+  "flow_rows_in_time_range": 23649,
+  "ground_truth_rows_in_time_range": 1706,
+  "unknown_causes": {
+    "outside_supported_ipv4_tcp_udp": 587,
+    "no_published_flow_row": 529557,
+    "mixed_reference_families": 0,
+    "ground_truth_conflict": 0,
+    "missing_ground_truth_corroboration": 0
+  },
+  "eligible_packet_count": 1800093,
+  "capture_packets": 1800680,
+  "unknown": 530144,
+  "independently_labelled": 1270536,
+  "denominator_changed": true,
+  "packet_gate_denominator": 1270536
+}
