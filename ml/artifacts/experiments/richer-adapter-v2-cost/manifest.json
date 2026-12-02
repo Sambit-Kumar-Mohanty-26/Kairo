@@ -206,11 +206,14 @@
     "unsw": "1bb02dbb2735601516aac7704c7ed9399b082901213b7b495fdbc38df1d0199d"
   },
   "repeats": 5,
-  "code_sha256": "a62ed68d3e764c6d9a6b23a26acff490440dca620ce1d4c9bfbf637e657092e0",
+  "code_sha256": "260d814f570c3f9380d1c22975eda3578cd3a01566a867c55b4c2b0709d829aa",
   "outputs": {
     "runs.csv": "77cb18c5e25eab66ca8cd8ceb423ea8ad816cc7db56cf5394f8ad98d405b1501",
     "summary.csv": "9610849c0b25da6ae63b6747d0b6f353f47ed20e74d150543b0b2b743f076126",
-    "REPORT.md": "d6117f9d9e1322768cea54b13d947abc0829c34a168af199e2e3cc80e7f17cd6"
+    "REPORT.md": "4fa112189cb1456f9fdc6510dea93e2b3fe9de17ca54acfbcb1ceb58cd753bce",
+    "committed-replay/runs.csv": "0829893f5fb7f742c65733563db73e859e7a2123b0159250cb64532d0ef7f495",
+    "committed-replay/summary.csv": "60ed301945045f21afc7de5a88cf81f3a2a731f586c229de5f5832605042560e",
+    "committed-replay/manifest.json": "799aa0bc125d1b9c7412c2635ada4679fba3fa10038304d16bc395bf03a5c9cc"
   },
   "machine": {
     "platform": "Windows-11-10.0.26300-SP0",
@@ -251,8 +254,8 @@
   "timing": "Warm in-process wall-clock update on identical historical label IDs. A and B include frozen margin inference on fit rows; A includes record materialization. Fixed XGB fits a fresh scaler and 100 trees. Model config is fixed during timing. No file IO, validation search, or deserialization in the timed region.",
   "memory": "Protocol-5 in-memory pickle byte length is portable retained state size, not process RSS. Python allocator retained/peak byte deltas exclude native allocations and are recorded separately. Shared frozen cascade and input arrays are outside per-tenant state.",
   "aggregation": "Median repeat latency within each draw, then median across the five draws. Memory is one separate instrumented fit per draw.",
-  "rerun_sha256": "dd8bd63683e442a96da8cacda59d8acbe14ea9add279a2c85d473e23c62c963f",
-  "requirements_sha256": "9583a13a93ae05887217e75ea08bbb0bc1c46dafb59c3964f1219a67ab17635b",
+  "rerun_sha256": "0ad3e8b46d7a427db55af735b40d8570bdc1e91298f80fa8a8f6306276298dd8",
+  "requirements_sha256": "0c407126a4e0ad8ba31dc02c3fd104c23cda75e17f902fb60d63594e295dc6d5",
   "package_versions": {
     "numpy": "2.4.3",
     "scipy": "1.17.1",
@@ -265,5 +268,32 @@
     "pytz": "2025.2",
     "tzdata": "2025.2",
     "six": "1.17.0"
+  },
+  "original_measurements": {
+    "scope": "Top-level runs.csv and summary.csv retain the original measured values.",
+    "checkout_hashes": {
+      "code_sha256": "a62ed68d3e764c6d9a6b23a26acff490440dca620ce1d4c9bfbf637e657092e0",
+      "rerun_sha256": "dd8bd63683e442a96da8cacda59d8acbe14ea9add279a2c85d473e23c62c963f",
+      "requirements_sha256": "9583a13a93ae05887217e75ea08bbb0bc1c46dafb59c3964f1219a67ab17635b"
+    }
+  },
+  "code_hash_scope": "Exact Git blob bytes used for the separate committed replay. Original checkout hashes are preserved.",
+  "committed_replay": {
+    "source_commit": "1e6334336e8cb98536b681f0be34a40b142f255a",
+    "source_sha256": {
+      "adapters.py": "f0b90edc73cc587799776f0d36a0ae5ab8a08d71473bba24a8bcf7e4d328c36c",
+      "cost.py": "260d814f570c3f9380d1c22975eda3578cd3a01566a867c55b4c2b0709d829aa",
+      "protocol.json": "2d7ebd4d882aae32337d49d435e4d8de93a1d067b3468fdfc2e131ce79b8f393",
+      "requirements.txt": "0c407126a4e0ad8ba31dc02c3fd104c23cda75e17f902fb60d63594e295dc6d5",
+      "rerun.py": "0ad3e8b46d7a427db55af735b40d8570bdc1e91298f80fa8a8f6306276298dd8",
+      "run.py": "37e9d9adb5a971a79a8dd8b179d8efcf7c4be3b225eb127a64e2201e9c03e4c0"
+    },
+    "manifest": "committed-replay/manifest.json",
+    "comparison": {
+      "matched_dataset_budget_seed_arm_rows": 120,
+      "equal_label_counts": 120,
+      "identical_serialized_state_bytes": 120,
+      "timing_and_python_memory_fields": "Independent measurements that vary between runs."
+    }
   }
 }

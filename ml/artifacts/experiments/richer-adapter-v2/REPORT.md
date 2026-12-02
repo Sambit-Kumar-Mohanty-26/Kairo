@@ -45,7 +45,7 @@ B vs B0 measures the contribution of the calibrated source margin. C vs C0 measu
 | unsw | 10% | 99.65 | 99.65 | 99.66 |
 | unsw | 15% | 99.65 | 99.65 | 99.68 |
 
-D's 2018 deficit to tuned XGBoost partly reflects selection noise on the small inner validation splits. It does not measure the standalone methods' ceiling. At 1% labels, B scored 97.66% F1 against tuned XGBoost's 97.07%. D chose C at seeds 44 and 46, and its test F1 was 12.70 and 13.26 points below B on the same rows, respectively. At 5%, D retained B in the draw with the largest D-to-B deficit but chose a validation threshold of 0.825, which lowered test F1 by 15.73 points relative to B at 0.5. These are retrospective comparisons of already-declared arms. No model, selector or threshold was revised after scoring.
+D's 2018 deficit to tuned XGBoost partly reflects selection noise on the small inner validation splits. It does not measure the standalone methods' ceiling. At 1% labels, B scored 97.66% F1 against tuned XGBoost's 97.07%. D chose C at seeds 44 and 46, and its test F1 was 12.70 and 13.26 points below B on the same rows, respectively. At 5%, D retained B in the draw with the largest D-to-B deficit but chose a validation threshold of 0.825, which lowered test F1 by 15.73 points relative to B at 0.5. Also at 5%, seed 46 selected C at threshold 0.5, scoring 83.79% attack F1 against standalone B's 99.04%, a 15.25-point deficit. These are retrospective comparisons of already-declared arms. No model, selector or threshold was revised after scoring.
 
 ## Leaf-weight diagnosis
 

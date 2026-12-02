@@ -2,3 +2,9 @@
 ml/artifacts/experiments/research-*/**/*.json text eol=lf
 ml/artifacts/experiments/research-*/*.json text eol=lf
 ml/artifacts/experiments/research-*/*.csv text eol=lf
+
+# The richer-adapter manifests identify exact bytes for code and reports.
+ml/src/kairo_ml/experiments/richer_adapter/** text eol=lf
+ml/artifacts/experiments/richer-adapter-v2*/**/*.json text eol=lf
+ml/artifacts/experiments/richer-adapter-v2*/**/*.csv text eol=lf
+ml/artifacts/experiments/richer-adapter-v2*/**/*.md text eol=lf

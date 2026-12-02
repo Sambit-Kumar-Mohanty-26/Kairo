@@ -18,3 +18,9 @@ Timing excludes configuration search, disk I/O, model loading and serialization.
 Across the eight cells, the from-scratch-to-update time ratio was 3.19x to 13.15x for the linear adapter, and 1.68x to 2.94x for residual trees. Ratios below 1 favor the from-scratch fit. The from-scratch model's portable state was 55.0x to 71.5x larger than the linear adapter's, and 1.9x to 3.7x the residual adapter's size. Combine these measurements with the accuracy results when making an operational trade-off claim.
 
 [Summary](summary.csv) | [Per-draw measurements](runs.csv) | [Machine, input and output hashes](manifest.json) | [Accuracy report](../richer-adapter-v2/REPORT.md)
+
+## Committed-source provenance
+
+The table above preserves the original measurements. An independent replay used the exact Git blobs from commit `1e63343` for the runner, cost code, accuracy runner, adapters, protocol and dependency list. It reproduced all 120 dataset, budget, seed and arm rows and their label counts. Serialized sizes agreed on 120 of 120 rows. Elapsed time and Python allocation measurements are independent observations. The manifest preserves the original checkout hashes alongside the committed-source hashes and links both measurement sets.
+
+[Committed replay measurements](committed-replay/runs.csv) | [Committed replay summary](committed-replay/summary.csv) | [Replay manifest](committed-replay/manifest.json)
