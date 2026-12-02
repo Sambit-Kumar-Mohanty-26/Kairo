@@ -1,0 +1,52 @@
+{
+  "revision_4_results_sha256": "9127ea28fb832577574ac9f181e869652a630e93dab1653ddef07e33ef9ea224",
+  "revision_3_packet_ledger_sha256": "8efff052cf2dc7cbe0970704de2b5ab789915e2b8a7b0ddc782540d9570e2e3d",
+  "analysis_code_sha256": "0b4009cbe8e33b771a5b29060bc9d5337da03d4b9d43fd4d516e50001a6ad793",
+  "fragment_definition": "A CIC row with at least one labelled packet ordinal shared with the NFStream flow.",
+  "benign": {
+    "one_fragment": {
+      "units": 6627,
+      "cic_only": 0,
+      "nf_only": 0
+    },
+    "fragmented": {
+      "units": 7046,
+      "cic_only": 4,
+      "nf_only": 0
+    }
+  },
+  "attack_families": {
+    "Backdoor": {
+      "units": 2,
+      "fragmented": 1
+    },
+    "DoS": {
+      "units": 40,
+      "fragmented": 9
+    },
+    "Exploits": {
+      "units": 327,
+      "fragmented": 73
+    },
+    "Fuzzers": {
+      "units": 631,
+      "fragmented": 359
+    },
+    "Generic": {
+      "units": 43,
+      "fragmented": 3
+    },
+    "Reconnaissance": {
+      "units": 152,
+      "fragmented": 53
+    },
+    "Shellcode": {
+      "units": 21,
+      "fragmented": 12
+    },
+    "Worms": {
+      "units": 3,
+      "fragmented": 2
+    }
+  }
+}
